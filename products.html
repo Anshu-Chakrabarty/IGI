@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalog — IGI Jewelry</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* ── PAGE HEADER ── */
+        
+        .page-header {
+            background: var(--dark-bg);
+            padding: 120px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/herobanner.jpg') center/cover no-repeat;
+            opacity: 0.15;
+        }
+        
+        .page-header .wrap {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page-header-eyebrow {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        
+        .page-header p {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .breadcrumb a {
+            color: var(--gold);
+            transition: opacity 0.2s;
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 0.8;
+        }
+        /* ── CATALOG LAYOUT ── */
+        
+        .catalog-section {
+            padding: 64px 0 96px;
+        }
+        
+        .catalog-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 40px;
+        }
+        /* ── SIDEBAR FILTERS ── */
+        
+        .filters-sidebar {
+            position: sticky;
+            top: calc(var(--nav-h) + 24px);
+            height: fit-content;
+        }
+        
+        .filter-group {
+            margin-bottom: 32px;
+        }
+        
+        .filter-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--warm-gray);
+            transition: color var(--trans);
+        }
+        
+        .filter-option:hover {
+            color: var(--charcoal);
+        }
+        
+        .filter-option input[type="checkbox"] {
+            accent-color: var(--gold);
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+        }
+        
+        .filter-option.active {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .filter-count {
+            margin-left: auto;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            color: var(--warm-gray);
+        }
+        
+        .price-range {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .price-range input[type="range"] {
+            accent-color: var(--gold);
+            width: 100%;
+        }
+        
+        .price-labels {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: var(--warm-gray);
+        }
+        
+        .filter-btn {
+            width: 100%;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 8px;
+            transition: background var(--trans);
+        }
+        
+        .filter-btn:hover {
+            background: var(--gold);
+        }
+        
+        .filter-clear {
+            width: 100%;
+            background: none;
+            color: var(--warm-gray);
+            border: 1px solid var(--border);
+            padding: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: border-color var(--trans);
+        }
+        
+        .filter-clear:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        /* ── CATALOG MAIN ── */
+        
+        .catalog-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .catalog-count {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: var(--warm-gray);
+            letter-spacing: 0.5px;
+        }
+        
+        .catalog-sort {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+        
+        .catalog-sort select {
+            border: 1px solid var(--border);
+            background: var(--white);
+            padding: 7px 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            color: var(--charcoal);
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .view-toggle {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .view-btn {
+            background: none;
+            border: 1px solid var(--border);
+            padding: 7px 10px;
+            cursor: pointer;
+            color: var(--warm-gray);
+            transition: all var(--trans);
+            font-size: 13px;
+        }
+        
+        .view-btn.active {
+            background: var(--charcoal);
+            color: white;
+            border-color: var(--charcoal);
+        }
+        /* ── PRODUCTS GRID ── */
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .products-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+        
+        .product-card {
+            background: var(--white);
+            cursor: pointer;
+            transition: transform var(--trans), box-shadow var(--trans);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .products-grid.list-view .product-card {
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            transform: none !important;
+        }
+        
+        .products-grid.list-view .product-card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .product-img {
+            height: 240px;
+            overflow: hidden;
+            background: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.03);
+        }
+        
+        .products-grid.list-view .product-img {
+            height: 180px;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--gold);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            z-index: 2;
+        }
+        
+        .product-badge.sale {
+            background: #c0392b;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-cat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 6px;
+        }
+        
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        
+        .product-desc-short {
+            font-size: 13px;
+            color: var(--warm-gray);
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: none;
+        }
+        
+        .products-grid.list-view .product-desc-short {
+            display: block;
+        }
+        
+        .product-prices {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+        
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .product-orig {
+            color: var(--warm-gray);
+            font-size: 13px;
+            text-decoration: line-through;
+        }
+        
+        .product-card-actions {
+            padding: 0 20px 20px;
+            display: flex;
+            gap: 8px;
+        }
+        
+        .products-grid.list-view .product-card-actions {
+            padding: 0;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .btn-add-cart {
+            flex: 1;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: background var(--trans);
+        }
+        
+        .btn-add-cart:hover {
+            background: var(--gold);
+        }
+        
+        .btn-view-detail {
+            background: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            padding: 10px 14px;
+            color: var(--brown);
+            transition: border-color var(--trans), color var(--trans);
+            font-size: 14px;
+        }
+        
+        .btn-view-detail:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        
+        .products-grid.list-view .btn-view-detail {
+            flex: none;
+            padding: 10px;
+        }
+        /* ── PAGINATION ── */
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 56px;
+        }
+        
+        .page-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--white);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            color: var(--warm-gray);
+            transition: all var(--trans);
+        }
+        
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: white;
+        }
+        /* ── CATEGORY PILLS ── */
+        
+        .category-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        
+        .cat-pill {
+            padding: 7px 18px;
+            border: 1px solid var(--border);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            cursor: pointer;
+            background: var(--white);
+            transition: all var(--trans);
+        }
+        
+        .cat-pill:hover,
+        .cat-pill.active {
+            background: var(--charcoal);
+            border-color: var(--charcoal);
+            color: white;
+        }
+        /* ── NO RESULTS ── */
+        
+        .no-results {
+            text-align: center;
+            padding: 80px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--warm-gray);
+        }
+        /* ── RESPONSIVE ── */
+        
+        @media (max-width: 1024px) {
+            .catalog-wrap {
+                grid-template-columns: 200px 1fr;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .catalog-wrap {
+                grid-template-columns: 1fr;
+            }
+            .filters-sidebar {
+                position: static;
+            }
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .filter-drawer-toggle {
+                display: block;
+                width: 100%;
+                background: var(--cream);
+                border: 1px solid var(--border);
+                padding: 12px 16px;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                cursor: pointer;
+                margin-bottom: 16px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ CART OVERLAY ══ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn btn-gold" style="width:100%;justify-content:center;margin-bottom:10px;" onclick="closeCart()">Continue Shopping</button>
+            <button class="btn btn-dark" style="width:100%;justify-content:center;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ══ NAVBAR ══ -->
+    <nav class="nav" id="nav">
+        <div class="wrap">
+            <div class="nav-brand">
+                <a href="index.html"><img src="logo.png" alt="IGI"></a>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">HOME</a>
+                <span class="nav-sep">|</span>
+                <a href="index.html#about">ABOUT IGI</a>
+                <span class="nav-sep">|</span>
+                <a href="products.html" class="active">CATALOG</a>
+                <span class="nav-sep">|</span>
+                <a href="index.html#contact">CONTACT</a>
+                <a href="index.html#contact" class="nav-contact-btn">GET APPRAISAL</a>
+            </nav>
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div class="cart-badge" onclick="openCart()" title="Cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="badge-count" id="cartCount">0</span>
+                </div>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══ PAGE HEADER ══ -->
+    <div class="page-header">
+        <div class="wrap">
+            <p class="page-header-eyebrow">IGI Certified Collection</p>
+            <h1>Jewelry Catalog</h1>
+            <p>Every piece certified and appraised by the International Gemological Institute</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span>Catalog</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ CATALOG ══ -->
+    <section class="catalog-section">
+        <div class="catalog-wrap">
+
+            <!-- SIDEBAR -->
+            <aside class="filters-sidebar">
+                <div class="filter-group">
+                    <div class="filter-title">Categories</div>
+                    <label class="filter-option active" data-cat="All">
+          <input type="checkbox" checked id="cat-all"> All Jewelry <span class="filter-count">8</span>
+        </label>
+                    <label class="filter-option" data-cat="Rings">
+          <input type="checkbox" id="cat-rings"> Rings <span class="filter-count">2</span>
+        </label>
+                    <label class="filter-option" data-cat="Necklaces">
+          <input type="checkbox" id="cat-necklaces"> Necklaces <span class="filter-count">2</span>
+        </label>
+                    <label class="filter-option" data-cat="Earrings">
+          <input type="checkbox" id="cat-earrings"> Earrings <span class="filter-count">2</span>
+        </label>
+                    <label class="filter-option" data-cat="Bracelets">
+          <input type="checkbox" id="cat-bracelets"> Bracelets <span class="filter-count">2</span>
+        </label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Price Range</div>
+                    <div class="price-range">
+                        <input type="range" id="maxPrice" min="400" max="4000" value="4000" step="50" oninput="updatePriceLabel(this.value)">
+                        <div class="price-labels">
+                            <span>$400</span>
+                            <span id="priceLabel">$4,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Sort By</div>
+                    <select id="sortSelect" style="width:100%;border:1px solid var(--border);padding:8px 12px;font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--charcoal);outline:none;background:var(--white);">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name A–Z</option>
+        </select>
+                </div>
+
+                <button class="filter-btn" onclick="applyFilters()">Apply Filters</button>
+                <button class="filter-clear" onclick="clearFilters()">Clear All Filters</button>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <div>
+                <!-- Category Pills -->
+                <div class="category-pills" id="categoryPills">
+                    <button class="cat-pill active" data-cat="All">All</button>
+                    <button class="cat-pill" data-cat="Rings">Rings</button>
+                    <button class="cat-pill" data-cat="Necklaces">Necklaces</button>
+                    <button class="cat-pill" data-cat="Earrings">Earrings</button>
+                    <button class="cat-pill" data-cat="Bracelets">Bracelets</button>
+                </div>
+
+                <!-- Toolbar -->
+                <div class="catalog-toolbar">
+                    <span class="catalog-count" id="catalogCount">Showing 8 products</span>
+                    <div style="display:flex;gap:16px;align-items:center;">
+                        <div class="view-toggle">
+                            <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Grid view">⊞</button>
+                            <button class="view-btn" id="listBtn" onclick="setView('list')" title="List view">☰</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products -->
+                <div class="products-grid" id="productsGrid"></div>
+
+                <!-- Pagination placeholder -->
+                <div class="pagination">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">→</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><img src="footer-logo.png" alt="IGI"></div>
+                    <p class="footer-tagline">International Gemological Institute.<br>© 2026 All rights reserved.</p>
+                </div>
+                <div>
+                    <p class="footer-col-title">Useful Links</p>
+                    <div class="footer-links footer-links-2col">
+                        <a href="products.html">Shop Jewelry</a>
+                        <a href="index.html#contact">Contact Us</a>
+                        <a href="https://www.igi.org/reports/" target="_blank">IGI Reports</a>
+                        <a href="https://www.igi.org/terms-and-conditions/" target="_blank">Terms of Use</a>
+                        <a href="https://www.igi.org/privacy-policy/" target="_blank">Privacy Policy</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-col-title">Find Us On</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/igiworldwide/" target="_blank">Instagram</a>
+                        <a href="https://www.facebook.com/InternationalGemologicalInstitute/" target="_blank">Facebook</a>
+                        <a href="https://x.com/igiworldwide/" target="_blank">Twitter / X</a>
+                        <a href="mailto:newyork@igi.org" style="color:var(--gold)">newyork@igi.org</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>International Gemological Institute. © 2026 All rights reserved.</span>
+                <span>IGI Appraisals &amp; Jewelry</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const PRODUCTS = [{
+            id: 1,
+            name: 'Aurora Solitaire Ring',
+            cat: 'Rings',
+            price: 2450,
+            orig: 2799,
+            badge: 'Bestseller',
+            emoji: '💍',
+            desc: 'A stunning solitaire ring featuring a brilliant-cut diamond set in 18k white gold. Certified by IGI for cut, color, and clarity.'
+        }, {
+            id: 2,
+            name: 'Celeste Pendant Necklace',
+            cat: 'Necklaces',
+            price: 925,
+            orig: 1049,
+            badge: 'Sale',
+            emoji: '📿',
+            desc: 'Delicate pendant featuring a pear-shaped blue sapphire surrounded by a halo of pavé diamonds, set in 14k yellow gold.'
+        }, {
+            id: 3,
+            name: 'Eclipse Hoop Earrings',
+            cat: 'Earrings',
+            price: 425,
+            orig: 489,
+            badge: '',
+            emoji: '✨',
+            desc: 'Bold yet refined hoop earrings with channel-set round diamonds in polished 14k white gold. Suitable for everyday wear.'
+        }, {
+            id: 4,
+            name: 'Lumière Tennis Bracelet',
+            cat: 'Bracelets',
+            price: 3200,
+            orig: 3800,
+            badge: 'New',
+            emoji: '💎',
+            desc: 'A continuous line of 28 brilliant-cut diamonds in secure four-prong settings, mounted in 18k white gold. IGI graded.'
+        }, {
+            id: 5,
+            name: 'Rosette Cluster Ring',
+            cat: 'Rings',
+            price: 1850,
+            orig: 2100,
+            badge: '',
+            emoji: '💍',
+            desc: 'Victorian-inspired cluster ring with a central ruby surrounded by eight old-cut diamonds in a floral rosette pattern.'
+        }, {
+            id: 6,
+            name: 'Constellation Bangle',
+            cat: 'Bracelets',
+            price: 2100,
+            orig: 2400,
+            badge: 'New',
+            emoji: '⭐',
+            desc: 'A rigid bangle adorned with 60 round brilliant diamonds arranged in a starfield pattern across 18k rose gold.'
+        }, {
+            id: 7,
+            name: 'Pearl Drop Earrings',
+            cat: 'Earrings',
+            price: 680,
+            orig: 800,
+            badge: 'Sale',
+            emoji: '🪩',
+            desc: 'South Sea cultured pearls suspended from diamond-set studs in 18k yellow gold. Each pearl measured and graded by IGI.'
+        }, {
+            id: 8,
+            name: 'Marquise Diamond Necklace',
+            cat: 'Necklaces',
+            price: 1575,
+            orig: 1800,
+            badge: '',
+            emoji: '📿',
+            desc: 'Elegant marquise-cut diamond solitaire pendant on a 16-inch diamond-cut chain in 18k white gold.'
+        }, ];
+
+        let cart = JSON.parse(localStorage.getItem('igi_cart') || '[]');
+        let currentCat = 'All';
+        let currentView = 'grid';
+        let maxPriceFilter = 4000;
+        let sortBy = 'featured';
+
+        function saveCart() {
+            localStorage.setItem('igi_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(id) {
+            const p = PRODUCTS.find(p => p.id === id);
+            const ex = cart.find(i => i.id === id);
+            if (ex) ex.qty++;
+            else cart.push({...p,
+                qty: 1
+            });
+            saveCart();
+            updateCartUI();
+            showToast(`${p.name} added to cart`);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('show');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cartCount').textContent = count;
+            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
+            const container = document.getElementById('cartItems');
+            if (!cart.length) {
+                container.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+                return;
+            }
+            container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div style="width:72px;height:72px;background:var(--ivory);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">$${item.price.toLocaleString()} × ${item.qty}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+    </div>
+  `).join('');
+        }
+
+        function updatePriceLabel(val) {
+            document.getElementById('priceLabel').textContent = '$' + parseInt(val).toLocaleString();
+            maxPriceFilter = parseInt(val);
+            renderProducts();
+        }
+
+        function applyFilters() {
+            sortBy = document.getElementById('sortSelect').value;
+            maxPriceFilter = parseInt(document.getElementById('maxPrice').value);
+            renderProducts();
+        }
+
+        function clearFilters() {
+            currentCat = 'All';
+            maxPriceFilter = 4000;
+            sortBy = 'featured';
+            document.getElementById('maxPrice').value = 4000;
+            document.getElementById('priceLabel').textContent = '$4,000';
+            document.getElementById('sortSelect').value = 'featured';
+            document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === 'All'));
+            renderProducts();
+        }
+
+        function setView(v) {
+            currentView = v;
+            const grid = document.getElementById('productsGrid');
+            grid.classList.toggle('list-view', v === 'list');
+            document.getElementById('gridBtn').classList.toggle('active', v === 'grid');
+            document.getElementById('listBtn').classList.toggle('active', v === 'list');
+        }
+
+        function getFiltered() {
+            let items = PRODUCTS.filter(p => {
+                if (currentCat !== 'All' && p.cat !== currentCat) return false;
+                if (p.price > maxPriceFilter) return false;
+                return true;
+            });
+            if (sortBy === 'price-asc') items.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+            return items;
+        }
+
+        function renderProducts() {
+            const items = getFiltered();
+            document.getElementById('catalogCount').textContent = `Showing ${items.length} product${items.length !== 1 ? 's' : ''}`;
+            const grid = document.getElementById('productsGrid');
+            if (!items.length) {
+                grid.innerHTML = '<div class="no-results" style="grid-column:1/-1">No products found matching your filters.</div>';
+                return;
+            }
+            grid.innerHTML = items.map(p => `
+    <div class="product-card">
+      ${p.badge ? `<span class="product-badge ${p.badge === 'Sale' ? 'sale' : ''}">${p.badge}</span>` : ''}
+      <div class="product-img" onclick="location.href='detail.html?id=${p.id}'">${p.emoji}</div>
+      <div class="product-info" onclick="location.href='detail.html?id=${p.id}'">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc-short">${p.desc.slice(0, 100)}…</div>
+        <div class="product-prices">
+          <span class="product-price">$${p.price.toLocaleString()}</span>
+          ${p.orig ? `<span class="product-orig">$${p.orig.toLocaleString()}</span>` : ''}
+        </div>
+      </div>
+      <div class="product-card-actions">
+        <button class="btn-add-cart" onclick="addToCart(${p.id})">Add to Cart</button>
+        <button class="btn-view-detail" onclick="location.href='detail.html?id=${p.id}'" title="View Details">→</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Category pills
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    currentCat = pill.dataset.cat;
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    renderProducts();
+  });
+});
+
+// Check URL params for category
+const urlParams = new URLSearchParams(window.location.search);
+const urlCat = urlParams.get('cat');
+if (urlCat) {
+  currentCat = urlCat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p.dataset.cat === urlCat));
+}
+
+// Nav
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 16px rgba(0,0,0,0.08)' : 'none';
+});
+
+updateCartUI();
+renderProducts();
+    </script>
+</body>
+
+</html>

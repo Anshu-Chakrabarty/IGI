@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Detail — IGI Jewelry</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* ── BREADCRUMB BAR ── */
+        
+        .breadcrumb-bar {
+            background: var(--cream);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            margin-top: var(--nav-h);
+        }
+        
+        .breadcrumb-bar .wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+        
+        .breadcrumb-bar a {
+            color: var(--gold);
+            transition: opacity 0.2s;
+        }
+        
+        .breadcrumb-bar a:hover {
+            opacity: 0.8;
+        }
+        /* ── DETAIL LAYOUT ── */
+        
+        .detail-section {
+            padding: 64px 0 96px;
+        }
+        
+        .detail-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+        /* ── GALLERY ── */
+        
+        .gallery {
+            position: sticky;
+            top: calc(var(--nav-h) + 24px);
+        }
+        
+        .gallery-main {
+            background: var(--ivory);
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 140px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+        
+        .gallery-main:hover .gallery-zoom-hint {
+            opacity: 1;
+        }
+        
+        .gallery-zoom-hint {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--gold);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+        }
+        
+        .gallery-thumbnails {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .gallery-thumb {
+            width: 80px;
+            height: 80px;
+            background: var(--ivory);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: border-color var(--trans);
+        }
+        
+        .gallery-thumb.active {
+            border-color: var(--gold);
+        }
+        
+        .gallery-thumb:hover {
+            border-color: var(--warm-gray);
+        }
+        /* ── PRODUCT INFO ── */
+        
+        .detail-info {}
+        
+        .detail-cat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        
+        .detail-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 3.5vw, 44px);
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+        
+        .detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stars {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+        
+        .rating-count {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            color: var(--warm-gray);
+        }
+        
+        .detail-prices {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        
+        .detail-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        .detail-orig {
+            font-size: 20px;
+            color: var(--warm-gray);
+            text-decoration: line-through;
+        }
+        
+        .detail-save {
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            font-weight: 600;
+        }
+        
+        .detail-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+        
+        .detail-desc {
+            font-size: 16px;
+            color: var(--warm-gray);
+            line-height: 1.85;
+            margin-bottom: 28px;
+        }
+        /* ── SPECS ── */
+        
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        
+        .spec-item {
+            background: var(--cream);
+            padding: 14px 16px;
+        }
+        
+        .spec-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            margin-bottom: 4px;
+        }
+        
+        .spec-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            color: var(--charcoal);
+        }
+        /* ── QUANTITY ── */
+        
+        .qty-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .qty-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+        }
+        
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+        
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--brown);
+            transition: background var(--trans);
+        }
+        
+        .qty-btn:hover {
+            background: var(--cream);
+        }
+        
+        .qty-input {
+            width: 48px;
+            height: 36px;
+            text-align: center;
+            border: none;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: var(--charcoal);
+            outline: none;
+            background: var(--white);
+        }
+        /* ── ACTIONS ── */
+        
+        .detail-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-add-cart-main {
+            flex: 1;
+            min-width: 180px;
+            background: var(--charcoal);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 15px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: background var(--trans);
+        }
+        
+        .btn-add-cart-main:hover {
+            background: var(--gold);
+        }
+        
+        .btn-buy-now {
+            flex: 1;
+            min-width: 180px;
+            background: var(--gold);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 15px 28px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: background var(--trans);
+        }
+        
+        .btn-buy-now:hover {
+            background: var(--gold-lt);
+        }
+        
+        .btn-wishlist {
+            width: 52px;
+            height: 52px;
+            background: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: border-color var(--trans), background var(--trans);
+            flex-shrink: 0;
+        }
+        
+        .btn-wishlist:hover,
+        .btn-wishlist.active {
+            border-color: #c0392b;
+            color: #c0392b;
+            background: #fff5f5;
+        }
+        /* ── SHIPPING INFO ── */
+        
+        .shipping-info {
+            border: 1px solid var(--border);
+        }
+        
+        .shipping-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .shipping-item:last-child {
+            border-bottom: none;
+        }
+        
+        .shipping-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .shipping-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .shipping-sub {
+            font-size: 13px;
+            color: var(--warm-gray);
+        }
+        /* ── IGI CERT BADGE ── */
+        
+        .igi-cert-badge {
+            background: var(--dark-bg);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .igi-cert-badge img {
+            height: 44px;
+            width: auto;
+            filter: brightness(1.2);
+        }
+        
+        .igi-cert-text {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        .igi-cert-text strong {
+            color: var(--gold);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 4px;
+        }
+        /* ── TABS ── */
+        
+        .tabs-section {
+            padding: 64px 0 0;
+            border-top: 1px solid var(--border);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 14px 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all var(--trans);
+        }
+        
+        .tab-btn:hover {
+            color: var(--charcoal);
+        }
+        
+        .tab-btn.active {
+            color: var(--gold);
+            border-bottom-color: var(--gold);
+        }
+        
+        .tab-content {
+            display: none;
+            padding-bottom: 64px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .tab-content p {
+            font-size: 16px;
+            color: var(--warm-gray);
+            line-height: 1.85;
+            max-width: 760px;
+            margin-bottom: 20px;
+        }
+        
+        .tab-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--charcoal);
+        }
+        /* ── REVIEWS ── */
+        
+        .review-card {
+            background: var(--cream);
+            padding: 28px;
+            margin-bottom: 16px;
+            max-width: 760px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--charcoal);
+        }
+        
+        .review-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            color: var(--warm-gray);
+        }
+        
+        .review-body {
+            font-size: 15px;
+            color: var(--warm-gray);
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+        /* ── RELATED PRODUCTS ── */
+        
+        .related-section {
+            background: var(--cream);
+            padding: 80px 0;
+        }
+        
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: var(--white);
+            cursor: pointer;
+            transition: transform var(--trans), box-shadow var(--trans);
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            background: var(--ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        
+        .product-info {
+            padding: 16px;
+        }
+        
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--charcoal);
+            margin-bottom: 6px;
+        }
+        
+        .product-price {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .related-add {
+            width: 100%;
+            background: none;
+            border-top: 1px solid var(--border);
+            padding: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--warm-gray);
+            cursor: pointer;
+            transition: background var(--trans), color var(--trans);
+        }
+        
+        .related-add:hover {
+            background: var(--gold);
+            color: white;
+            border-color: var(--gold);
+        }
+        /* ── RESPONSIVE ── */
+        
+        @media (max-width: 1024px) {
+            .detail-wrap {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            .gallery {
+                position: static;
+            }
+            .related-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .related-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+            .detail-actions {
+                flex-direction: column;
+            }
+            .btn-add-cart-main,
+            .btn-buy-now {
+                flex: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ CART OVERLAY ══ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="cart-empty">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <a href="products.html" class="btn btn-gold" style="display:flex;width:100%;justify-content:center;margin-bottom:10px;">Continue Shopping</a>
+            <button class="btn btn-dark" style="width:100%;justify-content:center;border:none;cursor:pointer;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- ══ NAVBAR ══ -->
+    <nav class="nav" id="nav">
+        <div class="wrap">
+            <div class="nav-brand">
+                <a href="index.html"><img src="logo.png" alt="IGI"></a>
+            </div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">HOME</a>
+                <span class="nav-sep">|</span>
+                <a href="index.html#about">ABOUT IGI</a>
+                <span class="nav-sep">|</span>
+                <a href="products.html" class="active">CATALOG</a>
+                <span class="nav-sep">|</span>
+                <a href="index.html#contact">CONTACT</a>
+                <a href="index.html#contact" class="nav-contact-btn">GET APPRAISAL</a>
+            </nav>
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div class="cart-badge" onclick="openCart()" title="Cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                    <span class="badge-count" id="cartCount">0</span>
+                </div>
+                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ══ BREADCRUMB ══ -->
+    <div class="breadcrumb-bar">
+        <div class="wrap">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="products.html">Catalog</a>
+            <span>/</span>
+            <span id="breadcrumbName">Product</span>
+        </div>
+    </div>
+
+    <!-- ══ PRODUCT DETAIL ══ -->
+    <section class="detail-section">
+        <div class="detail-wrap">
+
+            <!-- GALLERY -->
+            <div class="gallery">
+                <div class="gallery-main" id="galleryMain">
+                    <span id="mainEmoji">💍</span>
+                    <span class="gallery-zoom-hint">Click to zoom</span>
+                    <span class="gallery-badge" id="galleryBadge"></span>
+                </div>
+                <div class="gallery-thumbnails" id="galleryThumbs">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- PRODUCT INFO -->
+            <div class="detail-info">
+                <div class="detail-cat" id="detailCat">Category</div>
+                <h1 class="detail-name" id="detailName">Product Name</h1>
+                <div class="detail-rating">
+                    <div class="stars">★★★★★</div>
+                    <span class="rating-count">(4.9 · 42 reviews)</span>
+                    <span style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin-left:4px;">IGI Certified</span>
+                </div>
+                <div class="detail-prices">
+                    <span class="detail-price" id="detailPrice">$2,450</span>
+                    <span class="detail-orig" id="detailOrig"></span>
+                    <span class="detail-save" id="detailSave"></span>
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <p class="detail-desc" id="detailDesc">Loading…</p>
+
+                <!-- Specs -->
+                <div class="specs-grid" id="specsGrid">
+                    <!-- Injected by JS -->
+                </div>
+
+                <div class="detail-divider"></div>
+
+                <!-- IGI Cert Badge -->
+                <div class="igi-cert-badge">
+                    <img src="footer-logo.png" alt="IGI">
+                    <div class="igi-cert-text">
+                        <strong>IGI Certified</strong> This piece comes with an official IGI grading report, accepted by all major insurance carriers and financial institutions worldwide.
+                    </div>
+                </div>
+
+                <!-- Qty -->
+                <div class="qty-row">
+                    <span class="qty-label">Qty</span>
+                    <div class="qty-control">
+                        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                        <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="10">
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="detail-actions">
+                    <button class="btn-add-cart-main" id="addCartBtn">ADD TO CART</button>
+                    <button class="btn-buy-now" id="buyNowBtn">BUY NOW</button>
+                    <button class="btn-wishlist" id="wishlistBtn" title="Add to Wishlist" onclick="toggleWishlist(this)">♡</button>
+                </div>
+
+                <!-- Shipping Info -->
+                <div class="shipping-info">
+                    <div class="shipping-item">
+                        <span class="shipping-icon">🚚</span>
+                        <div>
+                            <div class="shipping-label">Free Overnight Shipping</div>
+                            <div class="shipping-sub">Fully insured delivery to your door. Ships within 1–2 business days.</div>
+                        </div>
+                    </div>
+                    <div class="shipping-item">
+                        <span class="shipping-icon">🔒</span>
+                        <div>
+                            <div class="shipping-label">Secure Packaging</div>
+                            <div class="shipping-sub">Tamper-evident, insured packaging with real-time tracking.</div>
+                        </div>
+                    </div>
+                    <div class="shipping-item">
+                        <span class="shipping-icon">↩️</span>
+                        <div>
+                            <div class="shipping-label">30-Day Returns</div>
+                            <div class="shipping-sub">Not satisfied? Return within 30 days for a full refund, no questions asked.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ TABS ══ -->
+        <div class="tabs-section">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('description')">Description</button>
+                <button class="tab-btn" onclick="showTab('specifications')">Specifications</button>
+                <button class="tab-btn" onclick="showTab('appraisal')">IGI Appraisal</button>
+                <button class="tab-btn" onclick="showTab('reviews')">Reviews (42)</button>
+            </div>
+
+            <div class="tab-content active" id="tab-description">
+                <h4>About This Piece</h4>
+                <p id="tabDesc">Loading…</p>
+                <p>Each piece in the IGI Jewelry Collection is individually inspected, graded, and certified by our team of master gemologists. Our standards exceed those of any international gemological body.</p>
+            </div>
+
+            <div class="tab-content" id="tab-specifications">
+                <h4>Gemological Specifications</h4>
+                <p>All gemological data has been independently verified by IGI-certified gemologists using laboratory-grade equipment.</p>
+                <div id="specsFull" style="max-width:600px;"></div>
+            </div>
+
+            <div class="tab-content" id="tab-appraisal">
+                <h4>IGI Appraisal Included</h4>
+                <p>Every purchase comes with a full IGI Appraisal document detailing the retail replacement value, full description of the jewelry article, grading attributes, and complete information on all gemstones and precious metals contained within.</p>
+                <p>IGI appraisals are accepted by all major insurance carriers, which now require 3rd-party appraisals for high-value pieces. Our appraisals are also used for estate planning, equitable distribution, and corporate financial audits.</p>
+                <a href="index.html#contact" class="btn btn-gold">Request a Standalone Appraisal →</a>
+            </div>
+
+            <div class="tab-content" id="tab-reviews">
+                <h4>Customer Reviews</h4>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="reviewer-name">Margaret H.</div>
+                            <div class="stars" style="font-size:12px;">★★★★★</div>
+                        </div>
+                        <div class="review-date">March 2026</div>
+                    </div>
+                    <div class="review-body">Exceptional quality and laser certification. I buy with confidence every time. The IGI appraisal document was incredibly detailed and my insurance company accepted it immediately.</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="reviewer-name">David L.</div>
+                            <div class="stars" style="font-size:12px;">★★★★★</div>
+                        </div>
+                        <div class="review-date">January 2026</div>
+                    </div>
+                    <div class="review-body">Beautiful presentation and thoughtful service, from browsing to delivery. The piece was exactly as described and the overnight shipping was seamless. Highly recommend.</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div>
+                            <div class="reviewer-name">Chris A.</div>
+                            <div class="stars" style="font-size:12px;">★★★★☆</div>
+                        </div>
+                        <div class="review-date">December 2025</div>
+                    </div>
+                    <div class="review-body">Timeless pieces that feel personal. Exactly what we hoped for. The IGI certification gave us peace of mind and the return policy is generous.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ RELATED PRODUCTS ══ -->
+    <section class="related-section">
+        <div class="wrap">
+            <p style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">You May Also Like</p>
+            <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);color:var(--charcoal);">Related Pieces</h2>
+            <div class="related-grid" id="relatedGrid">
+                <!-- Injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ FOOTER ══ -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><img src="footer-logo.png" alt="IGI"></div>
+                    <p class="footer-tagline">International Gemological Institute.<br>© 2026 All rights reserved.</p>
+                </div>
+                <div>
+                    <p class="footer-col-title">Useful Links</p>
+                    <div class="footer-links footer-links-2col">
+                        <a href="products.html">Shop Jewelry</a>
+                        <a href="index.html#contact">Contact Us</a>
+                        <a href="https://www.igi.org/reports/" target="_blank">IGI Reports</a>
+                        <a href="https://www.igi.org/terms-and-conditions/" target="_blank">Terms of Use</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="footer-col-title">Find Us On</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/igiworldwide/" target="_blank">Instagram</a>
+                        <a href="https://www.facebook.com/InternationalGemologicalInstitute/" target="_blank">Facebook</a>
+                        <a href="mailto:newyork@igi.org" style="color:var(--gold)">newyork@igi.org</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>International Gemological Institute. © 2026 All rights reserved.</span>
+                <span>IGI Appraisals &amp; Jewelry</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const PRODUCTS = [{
+            id: 1,
+            name: 'Aurora Solitaire Ring',
+            cat: 'Rings',
+            price: 2450,
+            orig: 2799,
+            badge: 'Bestseller',
+            emoji: '💍',
+            desc: 'A stunning solitaire ring featuring a brilliant-cut diamond set in 18k white gold. Certified by IGI for cut, color, and clarity. The central stone is a 1.2ct round brilliant, D color, VS1 clarity.',
+            specs: {
+                Metal: '18k White Gold',
+                'Center Stone': '1.2ct Round Brilliant',
+                Color: 'D',
+                Clarity: 'VS1',
+                Cut: 'Excellent',
+                Polish: 'Excellent',
+                Symmetry: 'Excellent',
+                Fluorescence: 'None',
+                'Ring Size': 'Available 4–10',
+                Weight: '3.8g'
+            }
+        }, {
+            id: 2,
+            name: 'Celeste Pendant Necklace',
+            cat: 'Necklaces',
+            price: 925,
+            orig: 1049,
+            badge: 'Sale',
+            emoji: '📿',
+            desc: 'Delicate pendant featuring a pear-shaped blue sapphire surrounded by a halo of pavé diamonds, set in 14k yellow gold. The sapphire is origin-tested and heat-treatment disclosed.',
+            specs: {
+                Metal: '14k Yellow Gold',
+                'Center Stone': '0.85ct Pear Sapphire',
+                Color: 'Vivid Blue',
+                Clarity: 'Eye-Clean',
+                'Side Stones': '0.22ctw Pavé Diamonds',
+                Chain: '16 inch, adjustable',
+                Weight: '2.1g',
+                Treatment: 'Heat treated, disclosed'
+            }
+        }, {
+            id: 3,
+            name: 'Eclipse Hoop Earrings',
+            cat: 'Earrings',
+            price: 425,
+            orig: 489,
+            badge: '',
+            emoji: '✨',
+            desc: 'Bold yet refined hoop earrings with channel-set round diamonds in polished 14k white gold. Suitable for everyday wear, with a secure hinged closure and push-through post.',
+            specs: {
+                Metal: '14k White Gold',
+                Diamonds: '0.18ctw, round brilliant',
+                Color: 'G–H',
+                Clarity: 'SI1',
+                Diameter: '25mm',
+                Closure: 'Hinged with post',
+                Weight: '3.6g per pair'
+            }
+        }, {
+            id: 4,
+            name: 'Lumière Tennis Bracelet',
+            cat: 'Bracelets',
+            price: 3200,
+            orig: 3800,
+            badge: 'New',
+            emoji: '💎',
+            desc: 'A continuous line of 28 brilliant-cut diamonds in secure four-prong settings, mounted in 18k white gold. Each diamond is individually IGI graded. Features a box clasp with safety latch.',
+            specs: {
+                Metal: '18k White Gold',
+                Diamonds: '28 round brilliants, 3.50ctw total',
+                Color: 'E–F',
+                Clarity: 'VS1–VS2',
+                Setting: 'Four-prong',
+                Clasp: 'Box clasp with safety latch',
+                Length: '7 inches',
+                Weight: '8.2g'
+            }
+        }, {
+            id: 5,
+            name: 'Rosette Cluster Ring',
+            cat: 'Rings',
+            price: 1850,
+            orig: 2100,
+            badge: '',
+            emoji: '💍',
+            desc: 'Victorian-inspired cluster ring with a central ruby surrounded by eight old-cut diamonds in a floral rosette pattern. The ruby is Burma origin and unheated, certified by IGI.',
+            specs: {
+                Metal: '18k Yellow Gold',
+                'Center Stone': '1.1ct Burma Ruby, unheated',
+                'Side Stones': '0.64ctw old-cut diamonds',
+                Color: 'Pigeon Blood Red',
+                Treatment: 'None',
+                Style: 'Victorian cluster',
+                Weight: '4.4g'
+            }
+        }, {
+            id: 6,
+            name: 'Constellation Bangle',
+            cat: 'Bracelets',
+            price: 2100,
+            orig: 2400,
+            badge: 'New',
+            emoji: '⭐',
+            desc: 'A rigid bangle adorned with 60 round brilliant diamonds arranged in a starfield pattern across 18k rose gold. The pattern was designed by IGI master jewelers.',
+            specs: {
+                Metal: '18k Rose Gold',
+                Diamonds: '60 round brilliants, 2.10ctw',
+                Color: 'F',
+                Clarity: 'VS1',
+                Setting: 'Pavé',
+                Diameter: '60mm inner',
+                Weight: '14.1g',
+                Closure: 'None (bangle)'
+            }
+        }, {
+            id: 7,
+            name: 'Pearl Drop Earrings',
+            cat: 'Earrings',
+            price: 680,
+            orig: 800,
+            badge: 'Sale',
+            emoji: '🪩',
+            desc: 'South Sea cultured pearls suspended from diamond-set studs in 18k yellow gold. Each pearl is individually measured and graded by IGI for luster, nacre, and surface quality.',
+            specs: {
+                Metal: '18k Yellow Gold',
+                Pearls: 'South Sea cultured, 10–11mm',
+                Luster: 'Excellent',
+                Nacre: 'Very thick',
+                'Top Studs': '0.10ctw diamonds',
+                Drop: '28mm total length',
+                Color: 'White with rose overtone'
+            }
+        }, {
+            id: 8,
+            name: 'Marquise Diamond Necklace',
+            cat: 'Necklaces',
+            price: 1575,
+            orig: 1800,
+            badge: '',
+            emoji: '📿',
+            desc: 'Elegant marquise-cut diamond solitaire pendant on a 16-inch diamond-cut chain in 18k white gold. The marquise cut is known for its elongating, elegant silhouette.',
+            specs: {
+                Metal: '18k White Gold',
+                'Center Stone': '0.75ct Marquise Cut',
+                Color: 'E',
+                Clarity: 'VS2',
+                Cut: 'Very Good',
+                Chain: '16 inch, diamond-cut cable',
+                Weight: '2.7g',
+                Setting: 'Bezel'
+            }
+        }, ];
+
+        const VARIANTS = ['💍', '📿', '✨', '💎', '💍', '⭐', '🪩', '📿'];
+
+        let cart = JSON.parse(localStorage.getItem('igi_cart') || '[]');
+        let currentProduct = null;
+        let currentQty = 1;
+
+        // Get product id from URL
+        const params = new URLSearchParams(window.location.search);
+        const pid = parseInt(params.get('id')) || 1;
+        currentProduct = PRODUCTS.find(p => p.id === pid) || PRODUCTS[0];
+
+        function init() {
+            document.title = `${currentProduct.name} — IGI Jewelry`;
+            document.getElementById('breadcrumbName').textContent = currentProduct.name;
+            document.getElementById('detailCat').textContent = currentProduct.cat;
+            document.getElementById('detailName').textContent = currentProduct.name;
+            document.getElementById('detailDesc').textContent = currentProduct.desc;
+            document.getElementById('tabDesc').textContent = currentProduct.desc;
+            document.getElementById('mainEmoji').textContent = currentProduct.emoji;
+
+            const price = document.getElementById('detailPrice');
+            price.textContent = '$' + currentProduct.price.toLocaleString();
+
+            const orig = document.getElementById('detailOrig');
+            if (currentProduct.orig) orig.textContent = '$' + currentProduct.orig.toLocaleString();
+
+            const save = document.getElementById('detailSave');
+            if (currentProduct.orig) {
+                const pct = Math.round((1 - currentProduct.price / currentProduct.orig) * 100);
+                save.textContent = `Save ${pct}%`;
+            }
+
+            const badge = document.getElementById('galleryBadge');
+            if (currentProduct.badge) badge.textContent = currentProduct.badge;
+            else badge.style.display = 'none';
+
+            // Specs
+            const specs = currentProduct.specs;
+            const specsGrid = document.getElementById('specsGrid');
+            const specsFull = document.getElementById('specsFull');
+            specsGrid.innerHTML = Object.entries(specs).slice(0, 4).map(([k, v]) => `
+    <div class="spec-item">
+      <div class="spec-label">${k}</div>
+      <div class="spec-value">${v}</div>
+    </div>
+  `).join('');
+            specsFull.innerHTML = `
+    <table style="width:100%;border-collapse:collapse;">
+      ${Object.entries(specs).map(([k,v]) => `
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:12px 16px;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--warm-gray);width:40%;">${k}</td>
+          <td style="padding:12px 16px;font-size:15px;color:var(--charcoal);">${v}</td>
+        </tr>
+      `).join('')}
+    </table>
+  `;
+
+  // Thumbnails (simulate variants)
+  const thumbs = document.getElementById('galleryThumbs');
+  const tEmojis = [currentProduct.emoji, '🔍', '📜', '✦'];
+  thumbs.innerHTML = tEmojis.map((e, i) => `
+    <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="selectThumb(this, '${e}')">${e}</div>
+  `).join('');
+
+  // Cart btn
+  document.getElementById('addCartBtn').addEventListener('click', () => addToCart(currentProduct.id));
+  document.getElementById('buyNowBtn').addEventListener('click', () => { addToCart(currentProduct.id); openCart(); });
+
+  // Related
+  renderRelated();
+}
+
+function selectThumb(el, emoji) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mainEmoji').textContent = emoji;
+}
+
+function changeQty(delta) {
+  const input = document.getElementById('qtyInput');
+  const val = Math.max(1, Math.min(10, parseInt(input.value) + delta));
+  input.value = val;
+  currentQty = val;
+}
+
+function showTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    const tabs = ['description','specifications','appraisal','reviews'];
+    b.classList.toggle('active', tabs[i] === name);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => {
+    c.classList.toggle('active', c.id === 'tab-' + name);
+  });
+}
+
+function toggleWishlist(btn) {
+  btn.classList.toggle('active');
+  btn.textContent = btn.classList.contains('active') ? '♥' : '♡';
+  showToast(btn.classList.contains('active') ? 'Added to wishlist' : 'Removed from wishlist');
+}
+
+function renderRelated() {
+  const related = PRODUCTS.filter(p => p.id !== currentProduct.id && p.cat === currentProduct.cat)
+    .concat(PRODUCTS.filter(p => p.id !== currentProduct.id && p.cat !== currentProduct.cat))
+    .slice(0, 4);
+  document.getElementById('relatedGrid').innerHTML = related.map(p => `
+    <div class="product-card" onclick="location.href='detail.html?id=${p.id}'">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div style="font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-gray);margin-bottom:4px;">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">$${p.price.toLocaleString()}</div>
+      </div>
+      <button class="related-add" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+    </div>
+  `).join('');
+}
+
+// Cart
+function saveCart() { localStorage.setItem('igi_cart', JSON.stringify(cart)); }
+function addToCart(id) {
+  const p = PRODUCTS.find(p => p.id === id);
+  const qty = id === currentProduct.id ? currentQty : 1;
+  const ex = cart.find(i => i.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...p, qty });
+  saveCart(); updateCartUI(); showToast(`${p.name} added to cart`);
+}
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  saveCart(); updateCartUI();
+}
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('show');
+}
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('show');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
+  const container = document.getElementById('cartItems');
+  if (!cart.length) { container.innerHTML = '<p class="cart-empty">Your cart is empty.</p>'; return; }
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div style="width:72px;height:72px;background:var(--ivory);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">$${item.price.toLocaleString()} × ${item.qty}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+// Nav
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('navMenu').classList.toggle('open'));
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 16px rgba(0,0,0,0.08)' : 'none';
+});
+
+updateCartUI();
+init();
+    </script>
+</body>
+
+</html>
