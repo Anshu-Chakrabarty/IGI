@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earrings – IGI Jewelry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    /* ── HERO BANNER ── */
+    .hero-banner { position:relative; height:260px; overflow:hidden; background:var(--champagne); display:flex; align-items:center; justify-content:center; }
+    .hero-banner-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .hero-banner-overlay { position:absolute; inset:0; background:rgba(245,240,234,.3); }
+    .hero-banner-title { position:relative; font-family:var(--font-heading); font-size:42px; font-weight:600; letter-spacing:10px; text-transform:uppercase; color:var(--dark); text-align:center; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding:14px 40px; font-family:var(--font-body); font-size:11px; font-weight:500; letter-spacing:1px; color:var(--light-text); text-transform:uppercase; border-bottom:1px solid var(--border); }
+    .breadcrumb a { color:var(--light-text); transition:color .2s; }
+    .breadcrumb a:hover { color:var(--gold); }
+    .breadcrumb span { color:var(--dark); font-weight:600; }
+
+    /* ── MAIN LAYOUT ── */
+    .main-content { display:flex; padding:30px 40px 60px; gap:36px; align-items:flex-start; }
+
+    /* ── MOBILE FILTER TOGGLE ── */
+    .filter-toggle {
+      display:none; width:100%; padding:12px 16px;
+      background:var(--cream); border:1px solid var(--border);
+      font-family:var(--font-body); font-size:12px; font-weight:600;
+      letter-spacing:1.5px; text-transform:uppercase; color:var(--dark);
+      cursor:pointer; justify-content:space-between; align-items:center;
+      margin-bottom:0;
+    }
+    .filter-toggle svg { width:14px; height:14px; stroke:var(--mid); fill:none; stroke-width:2; transition:transform .3s; }
+    .filter-toggle.open svg { transform:rotate(180deg); }
+
+    /* ════════ SIDEBAR ════════ */
+    .sidebar { width:185px; flex-shrink:0; }
+    .sidebar-heading { font-family:var(--font-body); font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--dark); margin-bottom:22px; }
+
+    .filter-section { border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:16px; }
+    .filter-section:last-child { border-bottom:none; }
+
+    /* Filter title row */
+    .filter-title {
+      display:flex; justify-content:space-between; align-items:center;
+      font-family:var(--font-body); font-size:11px; font-weight:600;
+      letter-spacing:1.5px; text-transform:uppercase; color:var(--dark);
+      margin-bottom:12px; cursor:pointer; user-select:none;
+    }
+    .filter-title svg { width:12px; height:12px; stroke:var(--mid); fill:none; stroke-width:2; transition:transform .25s; flex-shrink:0; }
+    .filter-title.closed svg { transform:rotate(-90deg); }
+
+    /* Filter body — JS controls max-height inline */
+    .filter-body { overflow:hidden; transition:max-height .3s ease; }
+
+    /* Filter option row */
+    .filter-option { display:flex; align-items:center; gap:9px; margin-bottom:9px; cursor:pointer; }
+    .filter-option:last-child { margin-bottom:0; }
+
+    /* Radio button */
+    .filter-radio {
+      width:14px; height:14px; border-radius:50%;
+      border:1.5px solid var(--border); flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      background:#fff; transition:border-color .15s; pointer-events:none;
+    }
+    .filter-radio.on { border-color:var(--dark); }
+    .filter-radio.on::after { content:''; width:7px; height:7px; border-radius:50%; background:var(--dark); }
+    .filter-radio.gold-dot { border-color:var(--gold); }
+    .filter-radio.gold-dot.on::after { background:var(--gold); }
+    .filter-radio.silver-dot { border-color:#bbb; }
+    .filter-radio.silver-dot.on::after { background:#bbb; }
+
+    /* Checkbox */
+    .filter-checkbox {
+      width:13px; height:13px; border:1.5px solid var(--border);
+      flex-shrink:0; background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .15s, border-color .15s; pointer-events:none;
+    }
+    .filter-checkbox.on { background:var(--dark); border-color:var(--dark); }
+    .filter-checkbox.on::after { content:'✓'; color:#fff; font-size:8px; font-weight:700; line-height:1; }
+
+    .filter-label { font-family:var(--font-body); font-size:11.5px; color:var(--mid); pointer-events:none; }
+    .filter-count { color:var(--light-text); font-size:10.5px; }
+
+    /* ── PRICE RANGE ── */
+    .price-hint { font-family:var(--font-body); font-size:11px; color:var(--mid); margin-bottom:6px; }
+    .price-track-wrap { position:relative; height:4px; background:var(--border); border-radius:2px; margin:14px 0 8px; }
+    .price-track-fill { position:absolute; height:100%; background:var(--gold); border-radius:2px; }
+    input[type="range"] {
+      position:absolute; width:100%; height:4px; top:0; left:0;
+      -webkit-appearance:none; appearance:none;
+      background:transparent; outline:none; cursor:pointer; margin:0; padding:0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance:none; width:16px; height:16px;
+      border-radius:50%; background:var(--gold);
+      border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.2); cursor:pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width:14px; height:14px; border-radius:50%;
+      background:var(--gold); border:none; cursor:pointer;
+    }
+    .price-values { display:flex; justify-content:space-between; margin-bottom:8px; }
+    .price-val { font-family:var(--font-body); font-size:11px; color:var(--dark); font-weight:500; }
+    .price-inputs { display:flex; gap:8px; margin-top:6px; }
+    .price-inputs input {
+      flex:1; border:1px solid var(--border); padding:5px 8px;
+      font-size:11px; font-family:var(--font-body); color:var(--dark);
+      outline:none; background:#fff; min-width:0;
+    }
+    .price-inputs input:focus { border-color:var(--gold); }
+
+    /* ════════ PRODUCTS AREA ════════ */
+    .products-area { flex:1; min-width:0; }
+
+    .toolbar { display:flex; align-items:center; gap:8px; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+    .view-btn {
+      width:32px; height:32px; display:flex; align-items:center; justify-content:center;
+      border:1px solid var(--border); cursor:pointer; background:#fff;
+      transition:background .2s, border-color .2s;
+    }
+    .view-btn svg { width:14px; height:14px; stroke:var(--mid); fill:none; stroke-width:1.5; }
+    .view-btn.active { background:var(--dark); border-color:var(--dark); }
+    .view-btn.active svg { stroke:#fff; }
+    .view-btn:hover:not(.active) { background:var(--cream); }
+    .product-count { margin-left:auto; font-family:var(--font-body); font-size:12px; color:var(--mid); letter-spacing:1px; white-space:nowrap; }
+
+    /* Product grid */
+    .overview-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+
+    .ov-card { background:#fff; border:1px solid var(--border); position:relative; cursor:pointer; transition:box-shadow .3s; }
+    .ov-card:hover { box-shadow:0 6px 28px rgba(0,0,0,.09); }
+    .ov-card-img-wrap { position:relative; aspect-ratio:1; overflow:hidden; background:var(--warm-white); }
+    .ov-card-img-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .5s; display:block; }
+    .ov-card:hover .ov-card-img-wrap img { transform:scale(1.05); }
+
+    .card-actions { position:absolute; top:10px; right:10px; display:flex; flex-direction:column; gap:6px; opacity:0; transition:opacity .2s; }
+    .ov-card:hover .card-actions { opacity:1; }
+    @media (hover:none) { .card-actions { opacity:1; } }
+    .card-action-btn {
+      width:32px; height:32px; background:#fff; border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; transition:background .2s, border-color .2s;
+    }
+    .card-action-btn:hover, .card-action-btn:active { background:var(--dark); border-color:var(--dark); }
+    .card-action-btn:hover svg, .card-action-btn:active svg { stroke:#fff; }
+    .card-action-btn.active svg { fill:#b05050; stroke:#b05050; }
+    .card-action-btn svg { width:13px; height:13px; stroke:var(--mid); fill:none; stroke-width:1.5; transition:fill .2s,stroke .2s; }
+
+    .quick-shop-overlay {
+      position:absolute; bottom:0; left:0; right:0;
+      background:rgba(20,20,20,.85); color:#fff; text-align:center;
+      font-family:var(--font-body); font-size:10px; font-weight:600;
+      letter-spacing:2.5px; text-transform:uppercase; padding:11px;
+      opacity:0; transition:opacity .2s; cursor:pointer; border:none;
+    }
+    .ov-card:hover .quick-shop-overlay { opacity:1; }
+    .ov-card:first-child .quick-shop-overlay { opacity:1; }
+    @media (hover:none) { .quick-shop-overlay { opacity:1 !important; } }
+
+    .ov-card-info { padding:13px 12px 15px; }
+    .ov-product-title { font-family:var(--font-body); font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--dark); margin-bottom:2px; line-height:1.5; }
+    .ov-product-label { font-family:var(--font-body); font-size:10px; color:var(--light-text); letter-spacing:.5px; text-transform:uppercase; margin-bottom:7px; }
+    .ov-pricing { display:flex; align-items:center; gap:7px; margin-bottom:8px; flex-wrap:wrap; }
+    .ov-from { font-family:var(--font-body); font-size:10px; color:var(--light-text); text-transform:uppercase; }
+    .ov-price { font-family:var(--font-body); font-size:13px; font-weight:600; color:var(--dark); }
+    .ov-was  { font-family:var(--font-body); font-size:12px; color:var(--light-text); text-decoration:line-through; }
+
+    .color-swatches { display:flex; gap:5px; align-items:center; }
+    .swatch { width:15px; height:15px; border-radius:50%; border:1.5px solid var(--border); cursor:pointer; transition:border-color .15s, transform .15s; }
+    .swatch:hover { transform:scale(1.15); }
+    .swatch.silver  { background:#d4d4d4; }
+    .swatch.white   { background:var(--warm-white); border-color:#ccc; }
+    .swatch.gold    { background:var(--gold); border-color:var(--gold); }
+    .swatch.rose    { background:#e8a598; border-color:#e8a598; }
+    .swatch.yellow  { background:#e6c96a; border-color:#e6c96a; }
+    .swatch.active  { border-color:var(--dark) !important; border-width:2px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1023px) {
+      .hero-banner { height:200px; }
+      .hero-banner-title { font-size:34px; letter-spacing:7px; }
+      .breadcrumb { padding:12px 24px; }
+      .main-content { padding:24px 24px 48px; gap:24px; }
+      .sidebar { width:160px; }
+      .overview-grid { grid-template-columns:repeat(2,1fr); gap:14px; }
+    }
+    @media (max-width:767px) {
+      .hero-banner { height:160px; }
+      .hero-banner-title { font-size:26px; letter-spacing:5px; }
+      .breadcrumb { padding:10px 16px; }
+      .main-content { flex-direction:column; padding:0 16px 48px; gap:0; }
+      .filter-toggle { display:flex; }
+      .sidebar { width:100%; overflow:hidden; max-height:0; transition:max-height .35s ease; padding:0 0; }
+      .sidebar.open { max-height:1800px; padding:16px 0 0; }
+      .sidebar-heading { display:none; }
+      .overview-grid { grid-template-columns:repeat(2,1fr); gap:12px; }
+    }
+    @media (max-width:479px) {
+      .hero-banner { height:130px; }
+      .hero-banner-title { font-size:20px; letter-spacing:4px; }
+      .main-content { padding:0 14px 40px; }
+      .overview-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP PROMO BAR -->
+<div class="promo-bar">Join our email list and receive 20% off your first order.</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-top">
+    <div class="header-social">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+      <a href="#" aria-label="X Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+    </div>
+    <a href="index.html" class="header-logo" aria-label="IGI Home">
+      <img src="image/logo.png" alt="IGI Logo" class="header-logo-img" />
+    </a>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="header-icons">
+        <button aria-label="Wishlist" onclick="alert('Wishlist coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+        <button aria-label="Account" onclick="alert('Account coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+        <button aria-label="Cart" onclick="alert('Cart coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
+      </div>
+      <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <nav class="header-nav" aria-label="Main navigation">
+    <div class="nav-dropdown" role="button" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Shop By Category
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="earrings.html" class="active">Catalog</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav-category">Navigation</div>
+    <a href="index.html">Home</a>
+    <a href="earrings.html" class="active">Catalog</a>
+    <a href="#">Contact</a>
+    <div class="mobile-nav-category" style="margin-top:8px;">Shop By Category</div>
+    <a href="#">Rings</a>
+    <a href="earrings.html">Earrings</a>
+    <a href="#">Necklaces</a>
+    <a href="#">Bracelets</a>
+    <a href="#">Pendants</a>
+  </nav>
+</header>
+
+<!-- HERO BANNER -->
+<section class="hero-banner">
+  <img class="hero-banner-bg" src="image/overview-banner.png" alt="Earrings Collection" />
+  <div class="hero-banner-overlay"></div>
+  <h1 class="hero-banner-title">Earrings</h1>
+</section>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb"><a href="index.html">Home</a> / <span>Earrings</span></div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+  <!-- Mobile filter toggle — sits OUTSIDE sidebar, full-width above it on mobile -->
+  <button class="filter-toggle" id="filterToggle" aria-expanded="false">
+    Filters
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-heading">Filters</div>
+
+    <!-- ── METAL ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-metal">
+        Metal
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-metal">
+        <div class="filter-option"><div class="filter-radio on"></div><div class="filter-label">Diamond <span class="filter-count">(4)</span></div></div>
+        <div class="filter-option"><div class="filter-radio gold-dot on"></div><div class="filter-label">Gold <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-radio silver-dot on"></div><div class="filter-label">Silver <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-radio"></div><div class="filter-label">White Gold</div></div>
+        <div class="filter-option"><div class="filter-radio gold-dot on"></div><div class="filter-label">Yellow Gold</div></div>
+      </div>
+    </div>
+
+    <!-- ── CATEGORY ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-category">
+        Category
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-category">
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">All Jewelry</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Rings</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Bracelets</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Necklaces</div></div>
+        <div class="filter-option"><div class="filter-checkbox on"></div><div class="filter-label">Earrings</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Pendants</div></div>
+      </div>
+    </div>
+
+    <!-- ── SIZE ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-size">
+        Size
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-size">
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">7 <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">8 <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">9 <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">10 <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">11 <span class="filter-count">(1)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">US 5 <span class="filter-count">(1)</span></div></div>
+      </div>
+    </div>
+
+    <!-- ── BRAND ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-brand">
+        Brand
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-brand">
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Blue Nile</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">James Allen</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Brilliant Earth</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Zales</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Kay Jewelers</div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Jared</div></div>
+      </div>
+    </div>
+
+    <!-- ── AVAILABILITY ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-avail">
+        Availability
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-avail">
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">In Stock <span class="filter-count">(8)</span></div></div>
+        <div class="filter-option"><div class="filter-checkbox"></div><div class="filter-label">Out of Stock <span class="filter-count">(0)</span></div></div>
+      </div>
+    </div>
+
+    <!-- ── PRICE ── -->
+    <div class="filter-section">
+      <div class="filter-title" id="ft-price">
+        Price
+        <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+      </div>
+      <div class="filter-body" id="fb-price">
+        <div class="price-hint">The highest price is $189.00</div>
+        <div class="price-values">
+          <span class="price-val" id="pv-min">$0</span>
+          <span class="price-val" id="pv-max">$189</span>
+        </div>
+        <div class="price-track-wrap">
+          <div class="price-track-fill" id="price-fill"></div>
+          <input type="range" id="range-min" min="0" max="189" value="0" step="1" aria-label="Min price" />
+          <input type="range" id="range-max" min="0" max="189" value="189" step="1" aria-label="Max price" />
+        </div>
+        <div class="price-inputs">
+          <input type="text" id="inp-min" placeholder="$ From" aria-label="Min price input" />
+          <input type="text" id="inp-max" placeholder="$ To"   aria-label="Max price input" />
+        </div>
+      </div>
+    </div>
+
+  </aside><!-- /sidebar -->
+
+  <!-- PRODUCTS AREA -->
+  <div class="products-area">
+    <div class="toolbar">
+      <div class="view-btn" data-cols="2" title="2-column"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg></div>
+      <div class="view-btn active" data-cols="3" title="3-column"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="5" height="5"/><rect x="9.5" y="2" width="5" height="5"/><rect x="17" y="2" width="5" height="5"/><rect x="2" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="17" y="9.5" width="5" height="5"/><rect x="2" y="17" width="5" height="5"/><rect x="9.5" y="17" width="5" height="5"/><rect x="17" y="17" width="5" height="5"/></svg></div>
+      <div class="view-btn" data-cols="2" title="Wide 2-col"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="18"/></svg></div>
+      <div class="view-btn" data-cols="1" title="List view"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></div>
+      <div class="product-count">6 products</div>
+    </div>
+
+    <div class="overview-grid" id="overviewGrid">
+      <!-- Product 1 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-4.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch silver active"></div><div class="swatch white"></div></div>
+        </div>
+      </div>
+      <!-- Product 2 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-7.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch silver active"></div><div class="swatch white"></div></div>
+        </div>
+      </div>
+      <!-- Product 3 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-8.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch silver active"></div><div class="swatch white"></div></div>
+        </div>
+      </div>
+      <!-- Product 4 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-9.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch silver active"></div><div class="swatch white"></div></div>
+        </div>
+      </div>
+      <!-- Product 5 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-7.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch gold active"></div><div class="swatch rose"></div></div>
+        </div>
+      </div>
+      <!-- Product 6 -->
+      <div class="ov-card">
+        <div class="ov-card-img-wrap">
+          <img src="image/overview-product-8.png" alt="18KT White Gold Stones Diamond" />
+          <div class="card-actions">
+            <button class="card-action-btn" aria-label="Wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            <button class="card-action-btn" aria-label="Compare"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+          </div>
+          <button class="quick-shop-overlay">Quick Shop</button>
+        </div>
+        <div class="ov-card-info">
+          <div class="ov-product-title">18KT White Gold Stones Diamond</div>
+          <div class="ov-product-label">Regular Price</div>
+          <div class="ov-pricing"><span class="ov-from">From</span><span class="ov-price">$179.00</span><span class="ov-was">$200.00</span></div>
+          <div class="color-swatches"><div class="swatch yellow active"></div><div class="swatch white"></div></div>
+        </div>
+      </div>
+    </div><!-- /overview-grid -->
+  </div><!-- /products-area -->
+</div><!-- /main-content -->
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Free Shipping on All Orders</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>24/7 Support</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>30 Days for Free Return</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>100% Payment Secure</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>Free Shipping on All Orders</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Blog</a></li><li><a href="#">FAQ's</a></li></ul></div>
+    <div><div class="footer-heading">Shop</div><ul class="footer-links"><li><a href="#">Rings</a></li><li><a href="earrings.html">Earrings</a></li><li><a href="#">Necklaces</a></li><li><a href="#">Bracelets</a></li><li><a href="#">Pendants</a></li></ul></div>
+    <div>
+      <div class="footer-logo-area"><img src="image/logo.png" alt="IGI Logo" class="footer-logo-img" /></div>
+      <div class="footer-newsletter-label">Sign Up for 15% Off</div>
+      <div class="newsletter-form"><input type="email" placeholder="Email…" /><button type="button" aria-label="Subscribe">→</button></div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+      </div>
+    </div>
+    <div><div class="footer-heading">Information</div><ul class="footer-links"><li><a href="#">About us</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Delivery information</a></li><li><a href="#">Terms &amp; conditions</a></li><li><a href="#">Site map</a></li></ul></div>
+    <div><div class="footer-heading">Support</div><ul class="footer-links"><li><a href="#">6710–4890 Breckinridge LGA</a></li><li><a href="mailto:demo@gooddomain.com">demo@gooddomain.com</a></li><li><a href="tel:+12130009107899">(213) 000-910-789-981</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025, IGI Powered By Shopify</span>
+    <div class="footer-bottom-right">
+      <select aria-label="Language"><option>English</option><option>French</option><option>German</option><option>Spanish</option></select>
+      <select aria-label="Currency"><option>USD $</option><option>EUR €</option><option>GBP £</option><option>INR ₹</option></select>
+      <div class="payment-icons">
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="22" y="26" font-size="20" font-weight="700" fill="#1A1F71">VISA</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><circle cx="50" cy="20" r="12" fill="#EB001B"/><circle cx="70" cy="20" r="12" fill="#F79E1B"/></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#016FD0"/><text x="18" y="18" font-size="12" font-weight="700" fill="#fff">AMERICAN</text><text x="28" y="31" font-size="14" font-weight="700" fill="#fff">EXPRESS</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="26" y="26" font-size="20" font-weight="700" fill="#003087">PayPal</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="14" y="26" font-size="18" font-weight="700" fill="#111">DISCOVER</text><circle cx="92" cy="20" r="7" fill="#FF6000"/></svg></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* ───────────────────────────────────────────
+     1. HAMBURGER MENU
+  ─────────────────────────────────────────── */
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', function () {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  mobileNav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     2. MOBILE FILTER SIDEBAR TOGGLE
+  ─────────────────────────────────────────── */
+  var filterToggle = document.getElementById('filterToggle');
+  var sidebar = document.getElementById('sidebar');
+  filterToggle.addEventListener('click', function () {
+    var open = sidebar.classList.toggle('open');
+    filterToggle.classList.toggle('open', open);
+    filterToggle.setAttribute('aria-expanded', open);
+  });
+
+  /* ───────────────────────────────────────────
+     3. FILTER SECTION COLLAPSE / EXPAND
+     Each title (#ft-*) toggles its body (#fb-*)
+     Uses explicit IDs — no nextElementSibling issues
+  ─────────────────────────────────────────── */
+  var filterPairs = [
+    ['ft-metal',    'fb-metal'],
+    ['ft-category', 'fb-category'],
+    ['ft-size',     'fb-size'],
+    ['ft-brand',    'fb-brand'],
+    ['ft-avail',    'fb-avail'],
+    ['ft-price',    'fb-price']
+  ];
+
+  filterPairs.forEach(function (pair) {
+    var title = document.getElementById(pair[0]);
+    var body  = document.getElementById(pair[1]);
+    if (!title || !body) return;
+
+    // Set open height once layout is ready
+    body.style.maxHeight = body.scrollHeight + 'px';
+
+    title.addEventListener('click', function () {
+      if (title.classList.contains('closed')) {
+        // Currently closed → open it
+        title.classList.remove('closed');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      } else {
+        // Currently open → close it
+        // Pin the current height first so transition animates correctly
+        body.style.maxHeight = body.scrollHeight + 'px';
+        // Allow one frame then collapse
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            body.style.maxHeight = '0px';
+            title.classList.add('closed');
+          });
+        });
+      }
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     4. RADIO BUTTONS (Metal section)
+     Click the whole .filter-option row to toggle
+  ─────────────────────────────────────────── */
+  document.querySelectorAll('#fb-metal .filter-option').forEach(function (row) {
+    row.addEventListener('click', function () {
+      var radio = row.querySelector('.filter-radio');
+      if (radio) radio.classList.toggle('on');
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     5. CHECKBOXES (Category, Size, Brand, Availability)
+     Click the whole .filter-option row to toggle
+  ─────────────────────────────────────────── */
+  var checkboxSections = ['fb-category', 'fb-size', 'fb-brand', 'fb-avail'];
+  checkboxSections.forEach(function (id) {
+    var section = document.getElementById(id);
+    if (!section) return;
+    section.querySelectorAll('.filter-option').forEach(function (row) {
+      row.addEventListener('click', function () {
+        var cb = row.querySelector('.filter-checkbox');
+        if (cb) cb.classList.toggle('on');
+      });
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     6. PRICE RANGE SLIDERS
+     Dual range: min + max, linked to display values
+     and text inputs
+  ─────────────────────────────────────────── */
+  var rMin   = document.getElementById('range-min');
+  var rMax   = document.getElementById('range-max');
+  var pvMin  = document.getElementById('pv-min');
+  var pvMax  = document.getElementById('pv-max');
+  var inpMin = document.getElementById('inp-min');
+  var inpMax = document.getElementById('inp-max');
+  var fill   = document.getElementById('price-fill');
+
+  function updatePrice () {
+    var lo = parseInt(rMin.value, 10);
+    var hi = parseInt(rMax.value, 10);
+    if (lo > hi) { lo = hi; rMin.value = lo; }
+    var total = parseInt(rMax.max, 10);
+    var pctLo = (lo / total) * 100;
+    var pctHi = (hi / total) * 100;
+    fill.style.left  = pctLo + '%';
+    fill.style.width = (pctHi - pctLo) + '%';
+    pvMin.textContent  = '$' + lo;
+    pvMax.textContent  = '$' + hi;
+    inpMin.value = '$' + lo;
+    inpMax.value = '$' + hi;
+  }
+
+  if (rMin && rMax) {
+    updatePrice(); // initialise display
+    rMin.addEventListener('input', updatePrice);
+    rMax.addEventListener('input', updatePrice);
+
+    inpMin.addEventListener('change', function () {
+      var v = parseInt(this.value.replace(/\D/g,''), 10);
+      if (!isNaN(v)) { rMin.value = Math.max(0, Math.min(v, parseInt(rMax.value,10))); updatePrice(); }
+    });
+    inpMax.addEventListener('change', function () {
+      var v = parseInt(this.value.replace(/\D/g,''), 10);
+      if (!isNaN(v)) { rMax.value = Math.min(189, Math.max(v, parseInt(rMin.value,10))); updatePrice(); }
+    });
+  }
+
+  /* ───────────────────────────────────────────
+     7. VIEW MODE BUTTONS
+  ─────────────────────────────────────────── */
+  var grid = document.getElementById('overviewGrid');
+  document.querySelectorAll('.view-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.view-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var cols = btn.getAttribute('data-cols') || '3';
+      if (grid) grid.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     8. COLOR SWATCHES
+  ─────────────────────────────────────────── */
+  document.querySelectorAll('.color-swatches').forEach(function (group) {
+    group.querySelectorAll('.swatch').forEach(function (sw) {
+      sw.addEventListener('click', function () {
+        group.querySelectorAll('.swatch').forEach(function (s) { s.classList.remove('active'); });
+        sw.classList.add('active');
+      });
+    });
+  });
+
+  /* ───────────────────────────────────────────
+     9. QUICK SHOP FEEDBACK
+  ─────────────────────────────────────────── */
+  document.querySelectorAll('.quick-shop-overlay').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var orig = btn.textContent;
+      btn.textContent = 'Added ✓';
+      setTimeout(function () { btn.textContent = orig; }, 1200);
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>

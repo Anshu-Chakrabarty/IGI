@@ -1,1446 +1,889 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IGI — International Gemological Institute</title>
-    <link rel="stylesheet" href="styles.css" />
-    <style>
-        /* ── HERO ── */
-        
-        .hero {
-            height: 100vh;
-            min-height: 640px;
-            max-height: 100vh;
-            position: relative;
-            overflow: hidden;
-            padding-top: var(--nav-h);
-        }
-        /* Full-bleed background image */
-        
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            background: url('banner.png') center 20% / cover no-repeat;
-            z-index: 0;
-        }
-        /* Dark gradient over left half so text stays readable */
-        
-        .hero-bg::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient( to right, rgba(247, 244, 239, 0.88) 0%, rgba(247, 244, 239, 0.72) 45%, rgba(247, 244, 239, 0.10) 65%, transparent 100%);
-        }
-        
-        .hero-left {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            padding: 60px 0;
-            width: 55%;
-            height: 100%;
-        }
-        
-        .hero-left .wrap {
-            max-width: none;
-            width: 100%;
-            padding: 0 60px 0 80px;
-        }
-        
-        .hero-eyebrow {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .hero-eyebrow::before {
-            content: '';
-            display: block;
-            width: 32px;
-            height: 1px;
-            background: var(--gold);
-        }
-        
-        .hero-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(42px, 5vw, 68px);
-            font-weight: 700;
-            line-height: 1.08;
-            color: var(--charcoal);
-            margin-bottom: 24px;
-            letter-spacing: -0.5px;
-        }
-        
-        .hero-title em {
-            color: var(--gold);
-            font-style: italic;
-        }
-        
-        .hero-desc {
-            font-size: 16px;
-            color: var(--warm-gray);
-            max-width: 440px;
-            line-height: 1.8;
-            margin-bottom: 36px;
-        }
-        
-        .hero-actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-bottom: 48px;
-        }
-        
-        .hero-logos {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            padding-top: 36px;
-            border-top: 1px solid var(--border);
-        }
-        
-        .hero-logos-label {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-        }
-        
-        .accred-logos {
-            display: flex;
-            gap: 16px;
-            align-items: center;
-        }
-        
-        .accred-logo {
-            height: 36px;
-            filter: grayscale(100%) opacity(0.5);
-            transition: filter var(--trans);
-        }
-        
-        .accred-logo:hover {
-            filter: grayscale(0%) opacity(1);
-        }
-        
-        .hero-right {
-            display: none;
-            /* image is now hero-bg */
-        }
-        
-        .hero-right-overlay {
-            display: none;
-        }
-        
-        .hero-badges {
-            position: absolute;
-            right: 28px;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 3;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        
-        .hbadge {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--border);
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 160px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-        }
-        
-        .hbadge-icon {
-            font-size: 22px;
-        }
-        
-        .hbadge-text {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9.5px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            color: var(--brown);
-            line-height: 1.4;
-            text-transform: uppercase;
-        }
-        
-        .hbadge-view {
-            background: var(--gold);
-            color: white;
-            padding: 10px 16px;
-            text-align: center;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            border: none;
-            transition: background var(--trans);
-        }
-        
-        .hbadge-view:hover {
-            background: var(--gold-lt);
-        }
-        /* ── TRUST BAR ── */
-        
-        .trust-bar {
-            background: var(--dark-bg);
-            padding: 20px 0;
-        }
-        
-        .trust-bar .wrap {
-            display: flex;
-            justify-content: center;
-            gap: 48px;
-            flex-wrap: wrap;
-        }
-        
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 1.2px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.65);
-        }
-        
-        .trust-item-icon {
-            color: var(--gold);
-            font-size: 16px;
-        }
-        /* ── SECTION: ABOUT ── */
-        
-        .about-section {
-            padding: 96px 0;
-        }
-        
-        .about-section .wrap {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
-        }
-        
-        .section-eyebrow {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 16px;
-        }
-        
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(28px, 3.5vw, 44px);
-            font-weight: 700;
-            line-height: 1.15;
-            color: var(--charcoal);
-            margin-bottom: 20px;
-        }
-        
-        .section-body {
-            font-size: 16px;
-            color: var(--warm-gray);
-            line-height: 1.85;
-        }
-        
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-top: 36px;
-        }
-        
-        .stat-card {
-            border: 1px solid var(--border);
-            padding: 24px;
-            background: var(--white);
-        }
-        
-        .stat-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 36px;
-            font-weight: 700;
-            color: var(--gold);
-            line-height: 1;
-        }
-        
-        .stat-label {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            margin-top: 6px;
-        }
-        
-        .about-img {
-            position: relative;
-        }
-        
-        .about-img img {
-            width: 100%;
-            height: 480px;
-            object-fit: cover;
-        }
-        
-        .about-img-badge {
-            position: absolute;
-            bottom: -24px;
-            left: -24px;
-            background: var(--gold);
-            color: white;
-            padding: 20px 24px;
-            font-family: 'Playfair Display', serif;
-        }
-        
-        .about-img-badge strong {
-            display: block;
-            font-size: 28px;
-            line-height: 1;
-        }
-        
-        .about-img-badge span {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            opacity: 0.85;
-        }
-        /* ── STEPS SECTION ── */
-        
-        .steps-section {
-            background: var(--cream);
-            padding: 80px 0;
-        }
-        
-        .steps-section .wrap {
-            text-align: center;
-        }
-        
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2px;
-            margin-top: 56px;
-        }
-        
-        .step-card {
-            background: var(--white);
-            padding: 48px 36px;
-            position: relative;
-            text-align: left;
-            transition: box-shadow var(--trans);
-        }
-        
-        .step-card:hover {
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
-        }
-        
-        .step-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 64px;
-            font-weight: 700;
-            color: var(--cream);
-            line-height: 1;
-            position: absolute;
-            top: 20px;
-            right: 24px;
-            user-select: none;
-        }
-        
-        .step-icon {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        
-        .step-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 20px;
-            margin-bottom: 12px;
-            color: var(--charcoal);
-        }
-        
-        .step-body {
-            font-size: 15px;
-            color: var(--warm-gray);
-            line-height: 1.75;
-        }
-        /* ── DARK FEATURE SECTION ── */
-        
-        .feature-section {
-            background: var(--dark-bg);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 520px;
-        }
-        
-        .feature-left {
-            padding: 80px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .feature-left .section-title {
-            color: var(--white);
-        }
-        
-        .feature-left .section-body {
-            color: rgba(255, 255, 255, 0.6);
-        }
-        
-        .feature-list {
-            list-style: none;
-            margin: 28px 0 36px;
-        }
-        
-        .feature-list li {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.7);
-            padding: 8px 0 8px 24px;
-            position: relative;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        
-        .feature-list li::before {
-            content: '◆';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-size: 8px;
-            top: 12px;
-        }
-        
-        .feature-right {
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #f5f0e8;
-            padding: 32px;
-        }
-        
-        .feature-right img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center center;
-            max-height: 520px;
-            border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-        }
-        /* ── CTA BANNER ── */
-        
-        .cta-section {
-            background: var(--gold);
-            padding: 80px 0;
-            text-align: center;
-        }
-        
-        .cta-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(24px, 3vw, 38px);
-            font-weight: 700;
-            color: var(--white);
-            max-width: 700px;
-            margin: 0 auto 16px;
-            line-height: 1.2;
-        }
-        
-        .cta-section p {
-            color: rgba(255, 255, 255, 0.8);
-            max-width: 500px;
-            margin: 0 auto 36px;
-            font-size: 16px;
-        }
-        /* ── SERVICES GRID ── */
-        
-        .services-section {
-            padding: 96px 0;
-        }
-        
-        .services-section .wrap>h2 {
-            text-align: center;
-            margin-bottom: 56px;
-        }
-        
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2px;
-        }
-        
-        .svc-card {
-            background: var(--cream);
-            padding: 36px 28px;
-            border-top: 3px solid transparent;
-            transition: border-color var(--trans), background var(--trans);
-        }
-        
-        .svc-card:hover {
-            border-color: var(--gold);
-            background: var(--white);
-        }
-        
-        .svc-num {
-            font-family: 'Playfair Display', serif;
-            font-size: 13px;
-            color: var(--gold);
-            letter-spacing: 1px;
-            margin-bottom: 16px;
-        }
-        
-        .svc-card h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 18px;
-            color: var(--charcoal);
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
-        
-        .svc-divider {
-            width: 32px;
-            height: 1px;
-            background: var(--gold);
-            margin: 12px 0 16px;
-        }
-        
-        .svc-card p {
-            font-size: 14px;
-            color: var(--warm-gray);
-            line-height: 1.7;
-        }
-        /* ── FEATURED PRODUCTS ── */
-        
-        .featured-section {
-            background: var(--cream);
-            padding: 96px 0;
-        }
-        
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 48px;
-        }
-        
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-        
-        .product-card {
-            background: var(--white);
-            cursor: pointer;
-            transition: transform var(--trans), box-shadow var(--trans);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
-        }
-        
-        .product-img {
-            height: 240px;
-            overflow: hidden;
-            background: var(--ivory);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 64px;
-        }
-        
-        .product-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 20px;
-        }
-        
-        .product-badge {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            background: var(--gold);
-            color: white;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-        }
-        
-        .product-info {
-            padding: 20px;
-        }
-        
-        .product-cat {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 9px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            margin-bottom: 6px;
-        }
-        
-        .product-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 17px;
-            color: var(--charcoal);
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-        
-        .product-prices {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .product-price {
-            color: var(--gold);
-            font-weight: 600;
-            font-size: 16px;
-        }
-        
-        .product-orig {
-            color: var(--warm-gray);
-            font-size: 13px;
-            text-decoration: line-through;
-        }
-        
-        .product-card-actions {
-            padding: 0 20px 20px;
-            display: flex;
-            gap: 8px;
-        }
-        
-        .btn-add-cart {
-            flex: 1;
-            background: var(--charcoal);
-            color: white;
-            border: none;
-            cursor: pointer;
-            padding: 10px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-weight: 600;
-            transition: background var(--trans);
-        }
-        
-        .btn-add-cart:hover {
-            background: var(--gold);
-        }
-        
-        .btn-view-detail {
-            background: none;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            padding: 10px 14px;
-            color: var(--brown);
-            transition: border-color var(--trans);
-        }
-        
-        .btn-view-detail:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-        /* ── CONTACT SECTION ── */
-        
-        .contact-section {
-            padding: 96px 0;
-        }
-        
-        .contact-section .wrap {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-        }
-        
-        .contact-info h2 {
-            margin-bottom: 20px;
-        }
-        
-        .contact-detail {
-            display: flex;
-            gap: 14px;
-            margin-bottom: 20px;
-            align-items: flex-start;
-        }
-        
-        .contact-detail-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--cream);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 16px;
-        }
-        
-        .contact-detail-text strong {
-            display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 10px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--warm-gray);
-            margin-bottom: 3px;
-        }
-        
-        .contact-detail-text span {
-            font-size: 15px;
-            color: var(--charcoal);
-        }
-        
-        .contact-form-wrap {}
-        
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        
-        .form-field input,
-        .form-field textarea {
-            width: 100%;
-            padding: 13px 16px;
-            border: 1px solid var(--border);
-            background: var(--white);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 15px;
-            color: var(--charcoal);
-            outline: none;
-            transition: border-color var(--trans);
-        }
-        
-        .form-field input:focus,
-        .form-field textarea:focus {
-            border-color: var(--gold);
-        }
-        
-        .form-field textarea {
-            height: 120px;
-            resize: vertical;
-            margin-bottom: 14px;
-            display: block;
-            width: 100%;
-        }
-        
-        .form-field input::placeholder,
-        .form-field textarea::placeholder {
-            color: var(--warm-gray);
-        }
-        /* ── DID YOU KNOW ── */
-        
-        .didyouknow-section {
-            background: var(--dark-bg);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 480px;
-        }
-        
-        .dyk-left {
-            padding: 80px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .dyk-left .section-title {
-            color: var(--white);
-            margin-bottom: 28px;
-        }
-        
-        .dyk-list {
-            list-style: none;
-        }
-        
-        .dyk-list li {
-            font-size: 15px;
-            color: rgba(255, 255, 255, 0.7);
-            padding: 10px 0 10px 24px;
-            position: relative;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-        
-        .dyk-list li::before {
-            content: '◆';
-            position: absolute;
-            left: 0;
-            color: var(--gold);
-            font-size: 8px;
-            top: 14px;
-        }
-        
-        .dyk-right {
-            overflow: hidden;
-        }
-        
-        .dyk-right img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        /* ── RESPONSIVE ── */
-        
-        @media (max-width: 1024px) {
-            .hero {
-                grid-template-columns: 1fr;
-                min-height: auto;
-            }
-            .hero-right {
-                height: 50vw;
-            }
-            .hero-left .wrap {
-                padding: 48px 32px;
-            }
-            .about-section .wrap {
-                grid-template-columns: 1fr;
-            }
-            .about-img-badge {
-                position: static;
-                margin-top: -40px;
-                margin-left: 20px;
-                display: inline-block;
-            }
-            .steps-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .feature-section {
-                grid-template-columns: 1fr;
-            }
-            .feature-right {
-                height: 320px;
-            }
-            .services-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .products-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .didyouknow-section {
-                grid-template-columns: 1fr;
-            }
-            .dyk-right {
-                height: 320px;
-            }
-            .contact-section .wrap {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        @media (max-width: 640px) {
-            .steps-grid {
-                grid-template-columns: 1fr;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .products-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .about-stats {
-                grid-template-columns: 1fr 1fr;
-            }
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-            .hero-badges {
-                display: none;
-            }
-        }
-    </style>
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGI – Family Jewelry Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="main.css" />
 
+  <style>
+    /* ============================================================
+       INDEX.HTML — PAGE-SPECIFIC STYLES + RESPONSIVE
+       ============================================================ */
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+      background: var(--warm-white);
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,.18) 0%, transparent 60%);
+    }
+    .hero-content {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: var(--dark);
+      width: 90%;
+      max-width: 600px;
+    }
+    .hero-title {
+      font-family: var(--font-body);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+    .hero-desc {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-style: italic;
+      letter-spacing: 1px;
+      color: var(--mid);
+      margin-bottom: 26px;
+    }
+
+    /* ── CATEGORY ICON ROW ── */
+    .category-icons {
+      background: #ffffff;
+      padding: 36px 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .cat-img-wrap {
+      width: 120px; height: 120px;
+      overflow: hidden;
+      background: rgba(136,135,132,.1);
+      transition: box-shadow 0.2s;
+    }
+    .cat-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .cat-item:hover .cat-img-wrap img,
+    .cat-item:active .cat-img-wrap img { transform: scale(1.06); }
+    .cat-item:hover .cat-img-wrap { box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+    .cat-label {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dark);
+    }
+
+    /* ── FEATURED CARDS GRID ── */
+    .featured-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      padding: 50px 60px 80px;
+    }
+    .featured-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--warm-white);
+      cursor: pointer;
+      flex: 1 1 240px;
+      max-width: 300px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .featured-card img {
+      width: 100%; height: 340px;
+      object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .featured-card:hover img,
+    .featured-card:active img { transform: scale(1.04); }
+    .featured-card-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.45));
+      color: #fff;
+      padding: 30px 16px 14px;
+    }
+    .fcard-tag {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: .9;
+      margin-bottom: 2px;
+    }
+    .fcard-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
+    }
+    .sale-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: #b05050;
+      color: #fff;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      font-weight: 600;
+    }
+    /* Quick Shop button — always visible on touch, hover on desktop */
+    .quick-shop-btn {
+      position: absolute;
+      bottom: 14px; right: 14px;
+      background: rgba(255,255,255,.92);
+      color: var(--dark);
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      border: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      z-index: 2;
+    }
+    .quick-shop-btn:hover,
+    .quick-shop-btn:active { background: #fff; color: var(--dark); }
+    .wishlist-btn {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(255,255,255,.9);
+      border-radius: 50%;
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background .2s;
+      z-index: 2;
+    }
+    .wishlist-btn:hover,
+    .wishlist-btn:active { background: #fff; }
+    .wishlist-btn.active svg { fill: #b05050; stroke: #b05050; }
+    .wishlist-btn svg {
+      width: 15px; height: 15px;
+      stroke: var(--dark);
+      fill: none;
+      stroke-width: 1.5;
+      transition: fill .2s, stroke .2s;
+    }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    .promo-banner-img {
+      width: 100%; height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .promo-banner-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      width: 90%;
+      max-width: 700px;
+      padding: 0 16px;
+    }
+    .promo-countdown {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .promo-title {
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .promo-sub {
+      font-family: var(--font-body);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .promo-sub strong { font-weight: 700; }
+
+    /* ── SHOP BY CATEGORY BLOCKS ── */
+    .category-blocks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 60px 40px;
+    }
+    .cat-block {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      flex: 1 1 280px;
+      max-width: 400px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cat-block img {
+      width: 100%; height: 460px;
+      object-fit: cover;
+      transition: transform .5s;
+      display: block;
+    }
+    .cat-block:hover img,
+    .cat-block:active img { transform: scale(1.04); }
+    .cat-block-label {
+      position: absolute;
+      bottom: 20px; left: 20px;
+      background: rgba(255,255,255,.88);
+      color: var(--dark);
+      padding: 6px 16px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+    }
+    .cat-block:hover .cat-block-label { background: #fff; }
+
+    /* ── BEST SELLING ── */
+    .best-selling {
+      background: var(--cream);
+      padding: 0 60px 70px;
+    }
+    .products-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      position: relative;
+      cursor: pointer;
+      transition: box-shadow .3s;
+      flex: 1 1 200px;
+      max-width: 250px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .product-card:hover { box-shadow: 0 6px 30px rgba(0,0,0,.09); }
+    .product-card-img {
+      width: 100%; height: 240px;
+      object-fit: cover;
+      transition: transform .4s;
+    }
+    .product-card:hover .product-card-img { transform: scale(1.03); }
+    .product-card-info { padding: 14px 14px 16px; }
+    .product-name {
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--dark);
+    }
+    .product-type {
+      font-family: var(--font-body);
+      font-size: 10px;
+      color: var(--light-text);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .product-price { display: flex; gap: 8px; align-items: center; }
+    .price-old { font-size: 12px; color: var(--light-text); text-decoration: line-through; }
+    .price-new { font-size: 14px; font-weight: 600; color: var(--dark); }
+    .product-wishlist {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(255,255,255,.92);
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background .2s;
+      z-index: 2;
+    }
+    .product-wishlist:hover,
+    .product-wishlist:active { background: #fff; }
+    .product-wishlist.active svg { fill: #b05050; stroke: #b05050; }
+    .product-wishlist svg {
+      width: 14px; height: 14px;
+      stroke: var(--mid);
+      fill: none;
+      stroke-width: 1.5;
+      transition: fill .2s, stroke .2s;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials {
+      position: relative;
+      min-height: 420px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: url('image/testimonial.png') center top / cover no-repeat;
+      padding: 80px 40px;
+    }
+    .testimonial-text-side {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+    }
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 1.4;
+      color: #111;
+      margin-bottom: 32px;
+    }
+    .testimonial-author {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #111;
+    }
+    .testimonial-img-side { display: none; }
+
+    /* ── BLOGS ── */
+    .blogs { padding: 0 60px 50px; background: #ffffff; }
+    .blogs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .blog-card {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .blog-img {
+      width: 100%; height: 360px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      transition: opacity .3s;
+      display: block;
+    }
+    .blog-card:hover .blog-img,
+    .blog-card:active .blog-img { opacity: .88; }
+    .blog-tag {
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .blog-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .blog-excerpt {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    /* Bottom trust bar */
+    .trust-bar-dark {
+      background: #f7f5f3;
+      margin: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ============================================================
+       INDEX — RESPONSIVE
+       ============================================================ */
+
+    /* Tablet landscape (768–1023) */
+    @media (max-width: 1023px) {
+      .hero { height: 480px; }
+      .hero-content { bottom: 70px; }
+      .hero-title { font-size: 26px; }
+
+      .category-icons { gap: 24px; padding: 28px 24px; }
+      .cat-img-wrap { width: 100px; height: 100px; }
+
+      .featured-grid { gap: 18px; padding: 36px 24px 60px; }
+      .featured-card { flex: 1 1 200px; max-width: 260px; }
+      .featured-card img { height: 280px; }
+
+      .category-blocks { padding: 0 24px 32px; gap: 12px; }
+      .cat-block img { height: 380px; }
+
+      .best-selling { padding: 0 24px 50px; }
+      .products-grid { gap: 18px; }
+      .product-card { flex: 1 1 180px; max-width: 220px; }
+      .product-card-img { height: 200px; }
+
+      .testimonials { padding: 60px 32px; min-height: 340px; }
+      .testimonial-quote { font-size: 24px; }
+
+      .blogs { padding: 0 24px 40px; }
+      .blogs-grid { gap: 24px; }
+      .blog-img { height: 260px; }
+    }
+
+    /* Tablet portrait / large mobile (480–767) */
+    @media (max-width: 767px) {
+      .hero { height: 380px; }
+      .hero-content { bottom: 50px; }
+      .hero-title { font-size: 22px; letter-spacing: 2px; }
+      .hero-desc { font-size: 14px; }
+
+      .category-icons { gap: 16px; padding: 24px 16px; }
+      .cat-img-wrap { width: 80px; height: 80px; }
+      .cat-label { font-size: 9px; }
+
+      .featured-grid { gap: 14px; padding: 28px 16px 48px; }
+      .featured-card { flex: 1 1 calc(50% - 14px); max-width: none; }
+      .featured-card img { height: 220px; }
+      .fcard-name { font-size: 13px; }
+
+      .promo-banner-img { height: 150px; }
+      .promo-countdown { font-size: 11px; }
+      .promo-title { font-size: 12px; }
+      .promo-sub { font-size: 11px; }
+
+      .category-blocks { padding: 0 16px 28px; gap: 10px; }
+      .cat-block img { height: 280px; }
+      .cat-block-label { font-size: 10px; letter-spacing: 2px; padding: 5px 12px; }
+
+      .best-selling { padding: 0 16px 40px; }
+      .products-grid { gap: 14px; }
+      .product-card { flex: 1 1 calc(50% - 14px); max-width: none; }
+      .product-card-img { height: 190px; }
+
+      .testimonials { padding: 48px 20px; min-height: 260px; }
+      .testimonial-quote { font-size: 20px; margin-bottom: 20px; }
+      .testimonial-author { font-size: 11px; letter-spacing: 4px; }
+
+      .blogs { padding: 0 16px 36px; }
+      .blogs-grid { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .blog-img { height: 180px; }
+      .blog-title { font-size: 13px; }
+      .blog-excerpt { font-size: 11.5px; }
+    }
+
+    /* Mobile (≤479) */
+    @media (max-width: 479px) {
+      .hero { height: 300px; }
+      .hero-content { bottom: 36px; }
+      .hero-title { font-size: 18px; letter-spacing: 1.5px; }
+      .hero-desc { font-size: 13px; margin-bottom: 18px; }
+
+      .category-icons { gap: 12px; padding: 20px 14px; justify-content: space-evenly; }
+      .cat-img-wrap { width: 68px; height: 68px; }
+      .cat-label { font-size: 8.5px; letter-spacing: 1.5px; }
+
+      .featured-grid { flex-direction: column; padding: 24px 14px 40px; gap: 14px; }
+      .featured-card { flex: none; width: 100%; max-width: 100%; }
+      .featured-card img { height: 260px; }
+
+      .promo-banner { padding: 12px 0; }
+      .promo-banner-img { height: 120px; }
+      .promo-countdown { font-size: 10px; margin-bottom: 5px; }
+      .promo-title { font-size: 11px; margin-bottom: 4px; }
+      .promo-sub { font-size: 10px; }
+
+      .category-blocks { flex-direction: column; padding: 0 14px 28px; }
+      .cat-block { flex: none; width: 100%; max-width: 100%; }
+      .cat-block img { height: 200px; }
+
+      .best-selling { padding: 0 14px 32px; }
+      .products-grid { gap: 12px; }
+      .product-card { flex: 1 1 calc(50% - 12px); max-width: none; min-width: 0; }
+      .product-card-img { height: 160px; }
+      .product-name { font-size: 9.5px; }
+
+      .testimonials { padding: 36px 16px; min-height: 200px; }
+      .testimonial-quote { font-size: 17px; margin-bottom: 16px; }
+
+      .blogs { padding: 0 14px 28px; }
+      .blogs-grid { grid-template-columns: 1fr; gap: 24px; }
+      .blog-img { height: 200px; }
+    }
+  </style>
+</head>
 <body>
 
-    <!-- ══ CART OVERLAY ══ -->
-    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<!-- TOP PROMO BAR -->
+<div class="promo-bar">
+  Join our email list and receive 20% off your first order.
+</div>
 
-    <!-- ══ CART SIDEBAR ══ -->
-    <div class="cart-sidebar" id="cartSidebar">
-        <div class="cart-header">
-            <h3>Your Cart</h3>
-            <button class="cart-close" onclick="closeCart()">✕</button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <p class="cart-empty">Your cart is empty.</p>
-        </div>
-        <div class="cart-footer">
-            <div class="cart-total">
-                <span>Total</span>
-                <span id="cartTotal">$0.00</span>
-            </div>
-            <a href="products.html" class="btn btn-gold" style="width:100%;justify-content:center;margin-bottom:10px;">Continue Shopping</a>
-            <button class="btn btn-dark" style="width:100%;justify-content:center;">Proceed to Checkout</button>
-        </div>
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-top">
+    <!-- Social -->
+    <div class="header-social">
+      <a href="#" title="Facebook" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" title="Instagram" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+      </a>
+      <a href="#" title="X / Twitter" aria-label="X Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" title="Pinterest" aria-label="Pinterest">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      </a>
     </div>
-
-    <!-- ══ NAVBAR ══ -->
-    <nav class="nav" id="nav">
-        <div class="wrap">
-            <div class="nav-brand">
-                <a href="index.html"><img src="logo.png" alt="IGI"></a>
-            </div>
-            <nav class="nav-menu" id="navMenu">
-                <a href="index.html" class="active">HOME</a>
-                <span class="nav-sep">|</span>
-                <a href="#about">ABOUT IGI</a>
-                <span class="nav-sep">|</span>
-                <a href="products.html">CATALOG</a>
-                <span class="nav-sep">|</span>
-                <a href="#contact">CONTACT</a>
-                <a href="#contact" class="nav-contact-btn">GET APPRAISAL</a>
-            </nav>
-            <div style="display:flex;align-items:center;gap:16px;">
-                <div class="cart-badge" onclick="openCart()" title="Cart">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--brown)" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
-                    <span class="badge-count" id="cartCount">0</span>
-                </div>
-                <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ══ HERO ══ -->
-    <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-left">
-            <div class="wrap">
-                <p class="hero-eyebrow">International Gemological Institute</p>
-                <h1 class="hero-title"><em>IGI</em> Appraisal &amp;<br>Jewelry Store</h1>
-                <p class="hero-desc">
-                    Global leaders in gem appraisals, backed by world-class equipment and 50+ years of unmatched expertise. Insurance, estate, and financial appraisals.
-                </p>
-                <div class="hero-actions">
-                    <a href="products.html" class="btn btn-gold">Shop Collection</a>
-                    <a href="#contact" class="btn btn-dark">Get Appraisal</a>
-                </div>
-                <div class="hero-logos">
-                    <span class="hero-logos-label">Accredited by</span>
-                    <div class="accred-logos">
-                        <img src="logos.png" alt="Accreditation logos" style="height:48px;width:auto;object-fit:contain;mix-blend-mode:multiply;opacity:0.85;">
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="hero-right">
-            <img src="herobanner.jpg" alt="IGI Appraisal Expert">
-            <div class="hero-right-overlay"></div>
-            <div class="hero-badges">
-                <div class="hbadge">
-                    <span class="hbadge-icon">📦</span>
-                    <span class="hbadge-text">Insured<br>Shipments</span>
-                </div>
-                <div class="hbadge">
-                    <span class="hbadge-icon">🚀</span>
-                    <span class="hbadge-text">Free Overnight<br>Shipping</span>
-                </div>
-                <div class="hbadge">
-                    <span class="hbadge-icon">⭐</span>
-                    <span class="hbadge-text">50+ Years<br>of Service</span>
-                </div>
-                <button class="hbadge-view" onclick="window.location.href='products.html'">View Catalog →</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ TRUST BAR ══ -->
-    <div class="trust-bar">
-        <div class="wrap">
-            <div class="trust-item"><span class="trust-item-icon">✦</span> Free Shipping on All Orders</div>
-            <div class="trust-item"><span class="trust-item-icon">✦</span> Fully Insured Packaging</div>
-            <div class="trust-item"><span class="trust-item-icon">✦</span> 30-Day Returns</div>
-            <div class="trust-item"><span class="trust-item-icon">✦</span> 100% Authentic Certified</div>
-        </div>
-    </div>
-
-    <!-- ══ ABOUT ══ -->
-    <section class="about-section" id="about">
-        <div class="wrap">
-            <div>
-                <p class="section-eyebrow">About IGI</p>
-                <h2 class="section-title">One of the World's Largest Independent Gemological Institutes</h2>
-                <p class="section-body">
-                    Founded in 1975, the International Gemological Institute is a global authority on diamonds, gemstones, and jewelry. With laboratories across the world, IGI provides independent, unbiased appraisals for insurance, estate tax, equitable distribution, and
-                    financial auditing.
-                </p>
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-num">50+</div>
-                        <div class="stat-label">Years of Service</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num">25</div>
-                        <div class="stat-label">Global Offices</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num">10M+</div>
-                        <div class="stat-label">Reports Issued</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-num">100%</div>
-                        <div class="stat-label">Independent &amp; Unbiased</div>
-                    </div>
-                </div>
-            </div>
-            <div class="about-img">
-                <img src="banner-01.jpg" alt="IGI Gemologist">
-                <div class="about-img-badge">
-                    <strong>Est.</strong>
-                    <span>1975 · New York</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ PROTECTION STEPS ══ -->
-    <section class="steps-section">
-        <div class="wrap">
-            <p class="section-eyebrow">How It Works</p>
-            <h2 class="section-title">Protection in 3 Simple Steps</h2>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <span class="step-num">01</span>
-                    <div class="step-icon">📦</div>
-                    <h3 class="step-title">Secure Packaging</h3>
-                    <p class="step-body">We provide secure, tamper-evident packaging materials to safely prepare your jewelry for transit to our laboratory.</p>
-                </div>
-                <div class="step-card">
-                    <span class="step-num">02</span>
-                    <div class="step-icon">🚚</div>
-                    <h3 class="step-title">Insured Shipping</h3>
-                    <p class="step-body">Fully insured, overnight shipping to and from IGI — completely free of charge. Your pieces are protected every step of the way.</p>
-                </div>
-                <div class="step-card">
-                    <span class="step-num">03</span>
-                    <div class="step-icon">📜</div>
-                    <h3 class="step-title">Official Appraisal</h3>
-                    <p class="step-body">Receive your items back with an official, legally recognized IGI appraisal accepted by all major insurance carriers.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ FEATURE: APPRAISAL ══ -->
-    <section class="feature-section" id="service">
-        <div class="feature-left">
-            <p class="section-eyebrow">IGI Appraisals</p>
-            <h2 class="section-title">IGI Gem &amp; Jewelry<br>Appraisal</h2>
-            <p class="section-body" style="color:rgba(255,255,255,0.6)">
-                Whether your jewelry is simple or complex, it's crucial for consumers to have proper documentation when securing insurance coverage.
-            </p>
-            <ul class="feature-list">
-                <li>Insurance replacement appraisals</li>
-                <li>Estate appraisals &amp; valuations</li>
-                <li>Gold testing and valuation</li>
-                <li>Natural &amp; lab-grown diamond screening</li>
-                <li>Financial audit &amp; corporate valuations</li>
-            </ul>
-            <a href="#contact" class="btn btn-gold">Get an Appraisal →</a>
-        </div>
-        <div class="feature-right">
-            <img src="popup.png" alt="Appraisal Services">
-        </div>
-    </section>
-
-    <!-- ══ CTA BANNER ══ -->
-    <section class="cta-section">
-        <div class="wrap">
-            <h2>One of the World's Largest Independent Grading &amp; Accreditation Providers</h2>
-            <p>Join a global community of diamond, gemstone and jewelry professionals and enthusiasts.</p>
-            <a href="products.html" class="btn btn-outline-white">Shop the Collection →</a>
-        </div>
-    </section>
-
-    <!-- ══ SERVICES ══ -->
-    <section class="services-section">
-        <div class="wrap">
-            <p class="section-eyebrow" style="text-align:center">Our Services</p>
-            <h2 class="section-title" style="text-align:center">Your Trusted Partner in Appraisals</h2>
-            <div class="services-grid">
-                <div class="svc-card">
-                    <div class="svc-num">01</div>
-                    <h3>Estate Appraisal Services</h3>
-                    <div class="svc-divider"></div>
-                    <p>Independent estate valuations for estate tax or liquidation. Serving estate managers, financial advisors, accounting firms and private families.</p>
-                </div>
-                <div class="svc-card">
-                    <div class="svc-num">02</div>
-                    <h3>Financial Audits</h3>
-                    <div class="svc-divider"></div>
-                    <p>Independent appraisal for corporate financial statements and year-end audits. We've worked with some of the world's largest accounting firms.</p>
-                </div>
-                <div class="svc-card">
-                    <div class="svc-num">03</div>
-                    <h3>Gemological Information</h3>
-                    <div class="svc-divider"></div>
-                    <p>Established in New York in 1981, an independent source for unbiased appraisals of gems and jewelry from around the globe.</p>
-                </div>
-                <div class="svc-card">
-                    <div class="svc-num">04</div>
-                    <h3>Screening Services</h3>
-                    <div class="svc-divider"></div>
-                    <p>The industry's most advanced screening and detection services. The world's most prestigious brands rely on IGI for authenticity assessment.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ FEATURED PRODUCTS ══ -->
-    <section class="featured-section">
-        <div class="wrap">
-            <div class="section-header">
-                <div>
-                    <p class="section-eyebrow">Collection</p>
-                    <h2 class="section-title" style="margin-bottom:0">Featured Jewelry</h2>
-                </div>
-                <a href="products.html" class="btn btn-gold-outline">View All →</a>
-            </div>
-            <div class="products-grid" id="featuredGrid">
-                <!-- Injected by JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ DID YOU KNOW ══ -->
-    <section class="didyouknow-section">
-        <div class="dyk-left">
-            <p class="section-eyebrow">Did You Know?</p>
-            <h2 class="section-title">IGI Appraisals…</h2>
-            <ul class="dyk-list">
-                <li>Increase your client's confidence in their purchase</li>
-                <li>Include screening services to identify natural and lab-grown diamonds</li>
-                <li>Are accepted by all major insurance carriers, who require 3rd party appraisals for high-value pieces</li>
-                <li>Provide retail replacement value with a full description of jewelry, grading attributes, and gemstone information</li>
-            </ul>
-        </div>
-        <div class="dyk-right">
-            <img src="banner-02.jpg" alt="IGI Diamond Assessment">
-        </div>
-    </section>
-
-    <!-- ══ CONTACT ══ -->
-    <section class="contact-section" id="contact">
-        <div class="wrap">
-            <div class="contact-info">
-                <p class="section-eyebrow">Get in Touch</p>
-                <h2 class="section-title">Instant Contact,<br>Instant Help</h2>
-                <p class="section-body" style="margin-bottom:36px">Drop us a note and we'll get back to you as quickly as possible.</p>
-                <div class="contact-detail">
-                    <div class="contact-detail-icon">📞</div>
-                    <div class="contact-detail-text">
-                        <strong>Phone</strong>
-                        <span>(212) 753-7100</span>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="contact-detail-icon">✉️</div>
-                    <div class="contact-detail-text">
-                        <strong>Email</strong>
-                        <span>appraisals@igi.org</span>
-                    </div>
-                </div>
-                <div class="contact-detail">
-                    <div class="contact-detail-icon">📍</div>
-                    <div class="contact-detail-text">
-                        <strong>Address</strong>
-                        <span>580 Fifth Avenue, Suite 810, New York, NY 10036</span>
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form-wrap">
-                <form id="contactForm">
-                    <div class="form-row">
-                        <div class="form-field"><input type="text" name="name" placeholder="Your Name*" required></div>
-                        <div class="form-field"><input type="email" name="email" placeholder="Your Email*" required></div>
-                    </div>
-                    <div class="form-field" style="margin-bottom:14px"><input type="tel" name="phone" placeholder="Your Phone*" required style="width:100%"></div>
-                    <div class="form-field"><textarea name="message" placeholder="Message"></textarea></div>
-                    <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">Send Your Request Now →</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- ══ FOOTER ══ -->
-    <footer class="footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div>
-                    <div class="footer-brand"><img src="footer-logo.png" alt="IGI"></div>
-                    <p class="footer-tagline">International Gemological Institute.<br>© 2026 All rights reserved.</p>
-                </div>
-                <div>
-                    <p class="footer-col-title">Useful Links</p>
-                    <div class="footer-links footer-links-2col">
-                        <a href="products.html">Shop Jewelry</a>
-                        <a href="#contact">Contact Us</a>
-                        <a href="https://www.igi.org/reports/" target="_blank">IGI Reports</a>
-                        <a href="https://www.igi.org/terms-and-conditions/" target="_blank">Terms of Use</a>
-                        <a href="https://www.igi.org/reports/diamond-reports/" target="_blank">Diamond Reports</a>
-                        <a href="https://www.igi.org/privacy-policy/" target="_blank">Privacy Policy</a>
-                        <a href="https://www.igi.org/services/appraisals/" target="_blank">Appraisals</a>
-                        <a href="https://www.igi.org/diamond-grading-process/" target="_blank">Grading Process</a>
-                    </div>
-                </div>
-                <div>
-                    <p class="footer-col-title">Find Us On</p>
-                    <div class="footer-social">
-                        <a href="https://www.instagram.com/igiworldwide/" target="_blank">Instagram</a>
-                        <a href="https://www.facebook.com/InternationalGemologicalInstitute/" target="_blank">Facebook</a>
-                        <a href="https://www.linkedin.com/company/igi-worldwide/" target="_blank">LinkedIn</a>
-                        <a href="https://x.com/igiworldwide/" target="_blank">Twitter / X</a>
-                        <a href="mailto:newyork@igi.org" style="color:var(--gold)">newyork@igi.org</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>International Gemological Institute. © 2026 All rights reserved.</span>
-                <span>IGI Appraisals &amp; Jewelry</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ══ TOAST ══ -->
-    <div class="toast" id="toast"></div>
-
-    <!-- ══ MESSAGE POPUP ══ -->
-    <div class="message-popup-overlay" id="messagePopup">
-        <div class="message-popup-card">
-            <h3 class="message-popup-title" id="popupTitle">Notification</h3>
-            <p class="message-popup-text" id="popupText"></p>
-            <button class="message-popup-btn" onclick="closePopup()">OK</button>
-        </div>
-    </div>
-
-    <script>
-        // ── Products Data (shared via localStorage-like approach using sessionStorage)
-        const PRODUCTS = [{
-            id: 1,
-            name: 'Aurora Solitaire Ring',
-            cat: 'Rings',
-            price: 2450,
-            orig: 2799,
-            badge: 'Bestseller',
-            emoji: '💍',
-            img: '',
-            desc: 'A stunning solitaire ring featuring a brilliant-cut diamond set in 18k white gold. Certified by IGI for cut, color, and clarity.'
-        }, {
-            id: 2,
-            name: 'Celeste Pendant Necklace',
-            cat: 'Necklaces',
-            price: 925,
-            orig: 1049,
-            badge: 'Sale',
-            emoji: '📿',
-            img: '',
-            desc: 'Delicate pendant featuring a pear-shaped blue sapphire surrounded by a halo of pavé diamonds, set in 14k yellow gold.'
-        }, {
-            id: 3,
-            name: 'Eclipse Hoop Earrings',
-            cat: 'Earrings',
-            price: 425,
-            orig: 489,
-            badge: '',
-            emoji: '✨',
-            img: '',
-            desc: 'Bold yet refined hoop earrings with channel-set round diamonds in polished 14k white gold. Suitable for everyday wear.'
-        }, {
-            id: 4,
-            name: 'Lumière Tennis Bracelet',
-            cat: 'Bracelets',
-            price: 3200,
-            orig: 3800,
-            badge: 'New',
-            emoji: '💎',
-            img: '',
-            desc: 'A continuous line of 28 brilliant-cut diamonds in secure four-prong settings, mounted in 18k white gold. IGI graded.'
-        }, {
-            id: 5,
-            name: 'Rosette Cluster Ring',
-            cat: 'Rings',
-            price: 1850,
-            orig: 2100,
-            badge: '',
-            emoji: '💍',
-            img: '',
-            desc: 'Victorian-inspired cluster ring with a central ruby surrounded by eight old-cut diamonds in a floral rosette pattern.'
-        }, {
-            id: 6,
-            name: 'Constellation Bangle',
-            cat: 'Bracelets',
-            price: 2100,
-            orig: 2400,
-            badge: 'New',
-            emoji: '⭐',
-            img: '',
-            desc: 'A rigid bangle adorned with 60 round brilliant diamonds arranged in a starfield pattern across 18k rose gold.'
-        }, {
-            id: 7,
-            name: 'Pearl Drop Earrings',
-            cat: 'Earrings',
-            price: 680,
-            orig: 800,
-            badge: 'Sale',
-            emoji: '🪩',
-            img: '',
-            desc: 'South Sea cultured pearls suspended from diamond-set studs in 18k yellow gold. Each pearl measured and graded by IGI.'
-        }, {
-            id: 8,
-            name: 'Marquise Diamond Necklace',
-            cat: 'Necklaces',
-            price: 1575,
-            orig: 1800,
-            badge: '',
-            emoji: '📿',
-            img: '',
-            desc: 'Elegant marquise-cut diamond solitaire pendant on a 16-inch diamond-cut chain in 18k white gold.'
-        }, ];
-
-        // ── Cart
-        let cart = JSON.parse(localStorage.getItem('igi_cart') || '[]');
-
-        function saveCart() {
-            localStorage.setItem('igi_cart', JSON.stringify(cart));
-        }
-
-        function addToCart(id) {
-            const product = PRODUCTS.find(p => p.id === id);
-            const existing = cart.find(i => i.id === id);
-            if (existing) existing.qty++;
-            else cart.push({...product,
-                qty: 1
-            });
-            saveCart();
-            updateCartUI();
-            showToast(`${product.name} added to cart`);
-        }
-
-        function removeFromCart(id) {
-            cart = cart.filter(i => i.id !== id);
-            saveCart();
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const count = cart.reduce((s, i) => s + i.qty, 0);
-            document.getElementById('cartCount').textContent = count;
-
-            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
-
-            const container = document.getElementById('cartItems');
-            if (cart.length === 0) {
-                container.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
-                return;
-            }
-            container.innerHTML = cart.map(item => `
-    <div class="cart-item">
-      <div style="width:72px;height:72px;background:var(--ivory);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;">${item.emoji}</div>
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-price">$${item.price.toLocaleString()} × ${item.qty}</div>
+    <!-- Logo -->
+    <a href="index.html" class="header-logo" aria-label="IGI Home">
+      <img src="image/logo.png" alt="IGI Logo" class="header-logo-img" />
+    </a>
+    <!-- Icons + hamburger -->
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="header-icons">
+        <button aria-label="Wishlist" onclick="alert('Wishlist coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </button>
+        <button aria-label="Account" onclick="alert('Account coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </button>
+        <button aria-label="Cart" onclick="alert('Cart coming soon')" style="background:none;border:none;padding:0;cursor:pointer;display:flex;">
+          <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </button>
       </div>
-      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
+      <!-- Hamburger (mobile) -->
+      <div class="hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
     </div>
-  `).join('');
-        }
+  </div>
 
-        function openCart() {
-            document.getElementById('cartSidebar').classList.add('open');
-            document.getElementById('cartOverlay').classList.add('show');
-        }
+  <!-- Desktop Nav -->
+  <nav class="header-nav" aria-label="Main navigation">
+    <div class="nav-dropdown" role="button" tabindex="0" aria-label="Shop by category">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Shop By Category
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="earrings.html">Catalog</a>
+      <a href="#">Contact</a>
+    </div>
+  </nav>
 
-        function closeCart() {
-            document.getElementById('cartSidebar').classList.remove('open');
-            document.getElementById('cartOverlay').classList.remove('show');
-        }
+  <!-- Mobile Nav Drawer -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <div class="mobile-nav-category">Navigation</div>
+    <a href="index.html" class="active">Home</a>
+    <a href="earrings.html">Catalog</a>
+    <a href="#">Contact</a>
+    <div class="mobile-nav-category" style="margin-top:8px;">Shop By Category</div>
+    <a href="#">Rings</a>
+    <a href="earrings.html">Earrings</a>
+    <a href="#">Necklaces</a>
+    <a href="#">Bracelets</a>
+    <a href="#">Pendants</a>
+  </nav>
+</header>
 
-        function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3000);
-        }
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <img class="hero-img" src="image/hero-banner.png" alt="Family Jewelry Collection" />
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-title">Family Jewelry Collection</div>
+    <div class="hero-desc">Designer Jewelry · Necklace, Bracelets &amp; Earrings</div>
+    <a href="earrings.html" class="btn-primary">Shop Now</a>
+  </div>
+</section>
 
-        function closePopup() {
-            document.getElementById('messagePopup').classList.remove('show');
-        }
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Free Shipping on All Orders
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    24/7 Support
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    30 Days for Free Return
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    100% Payment Secure
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Free Shipping on All Orders
+  </div>
+</div>
 
-        // ── Render Featured Products (first 4)
-        function renderFeatured() {
-            const grid = document.getElementById('featuredGrid');
-            grid.innerHTML = PRODUCTS.slice(0, 4).map(p => `
+<!-- ═══ CATEGORY ICONS ═══ -->
+<div class="category-icons">
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-ring.png" alt="Ring" /></div><div class="cat-label">Ring</div></div>
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-pendant.png" alt="Pendant" /></div><div class="cat-label">Pendant</div></div>
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-earrings.png" alt="Earrings" /></div><div class="cat-label">Earrings</div></div>
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-necklace.png" alt="Necklace" /></div><div class="cat-label">Necklace</div></div>
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-bracelets.png" alt="Bracelets" /></div><div class="cat-label">Bracelets</div></div>
+  <div class="cat-item" role="button" tabindex="0"><div class="cat-img-wrap"><img src="image/category-cuff.png" alt="Cuff" /></div><div class="cat-label">Cuff</div></div>
+</div>
+
+<!-- ═══ FEATURED GRID ═══ -->
+<div class="featured-grid">
+  <div class="featured-card">
+    <img src="image/featured-1.png" alt="New Arrivals – Pearl Necklaces" />
+    <button class="wishlist-btn" aria-label="Add to wishlist" onclick="this.classList.toggle('active')">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <div class="featured-card-label"><div class="fcard-tag">New Arrivals</div><div class="fcard-name">Pearl Necklaces</div></div>
+  </div>
+  <div class="featured-card">
+    <img src="image/featured-2.png" alt="Earrings – Tangerine Floral" />
+    <div class="sale-badge">Sale</div>
+    <button class="wishlist-btn" aria-label="Add to wishlist" onclick="this.classList.toggle('active')">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <button class="quick-shop-btn" aria-label="Quick shop">Quick Shop</button>
+    <div class="featured-card-label"><div class="fcard-tag">Earrings</div><div class="fcard-name">Tangerine Floral Earring</div></div>
+  </div>
+  <div class="featured-card">
+    <img src="image/featured-3.png" alt="New Design – Diamond Jewelry" />
+    <button class="wishlist-btn" aria-label="Add to wishlist" onclick="this.classList.toggle('active')">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <div class="featured-card-label"><div class="fcard-tag">New Design</div><div class="fcard-name">Diamond Jewelry</div></div>
+  </div>
+  <div class="featured-card">
+    <img src="image/featured-4.png" alt="Beautiful Wedding Rings" />
+    <button class="wishlist-btn" aria-label="Add to wishlist" onclick="this.classList.toggle('active')">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <div class="featured-card-label"><div class="fcard-tag">Beautiful</div><div class="fcard-name">Wedding Rings</div></div>
+  </div>
+</div>
+
+<!-- ═══ PROMO BANNER ═══ -->
+<div class="promo-banner">
+  <img class="promo-banner-img" src="image/promo.png" alt="Promotional Banner" />
+  <div class="promo-banner-text">
+    <div class="promo-countdown">Ends Soon!</div>
+    <div class="promo-title">Stud Earrings with purchase over $1,000.</div>
+    <div class="promo-sub"><strong>Stud Earrings &amp; Diamond Necklace</strong> with purchase over $3,000.</div>
+  </div>
+</div>
+
+<!-- ═══ SHOP BY CATEGORY ═══ -->
+<div class="section-title">Shop By Category</div>
+<div class="category-blocks">
+  <a href="earrings.html" class="cat-block"><img src="image/shop-rings.png" alt="Rings" /><div class="cat-block-label">Rings →</div></a>
+  <a href="earrings.html" class="cat-block"><img src="image/shop-earrings.png" alt="Earrings" /><div class="cat-block-label">Earrings →</div></a>
+  <a href="earrings.html" class="cat-block"><img src="image/shop-necklaces.png" alt="Necklaces" /><div class="cat-block-label">Necklaces →</div></a>
+</div>
+
+<!-- ═══ BEST SELLING ═══ -->
+<section class="best-selling">
+  <div class="section-title">Best Selling</div>
+  <div class="products-grid">
     <div class="product-card">
-      ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
-      <div class="product-img" onclick="location.href='detail.html?id=${p.id}'">${p.emoji}</div>
-      <div class="product-info">
-        <div class="product-cat">${p.cat}</div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-prices">
-          <span class="product-price">$${p.price.toLocaleString()}</span>
-          ${p.orig ? `<span class="product-orig">$${p.orig.toLocaleString()}</span>` : ''}
-        </div>
-      </div>
-      <div class="product-card-actions">
-        <button class="btn-add-cart" onclick="addToCart(${p.id})">Add to Cart</button>
-        <button class="btn-view-detail" onclick="location.href='detail.html?id=${p.id}'" title="View Details">→</button>
+      <img class="product-card-img" src="image/product-1.png" alt="Princess Diamond Earrings" />
+      <button class="product-wishlist" aria-label="Add to wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+      <div class="product-card-info">
+        <div class="product-name">Princess Diamond Earrings</div>
+        <div class="product-type">Stud Earrings</div>
+        <div class="product-price"><span class="price-old">$50.00</span><span class="price-new">$40.00</span></div>
       </div>
     </div>
-  `).join('');
-}
+    <div class="product-card">
+      <img class="product-card-img" src="image/product-2.png" alt="Princess Diamond Earrings" />
+      <button class="product-wishlist" aria-label="Add to wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+      <div class="product-card-info">
+        <div class="product-name">Princess Diamond Earrings</div>
+        <div class="product-type">Stud Earrings</div>
+        <div class="product-price"><span class="price-old">$50.00</span><span class="price-new">$40.00</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-card-img" src="image/product-3.png" alt="Princess Diamond Earrings" />
+      <button class="product-wishlist" aria-label="Add to wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+      <div class="product-card-info">
+        <div class="product-name">Princess Diamond Earrings</div>
+        <div class="product-type">Stud Earrings</div>
+        <div class="product-price"><span class="price-old">$60.00</span><span class="price-new">$40.00</span></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img class="product-card-img" src="image/product-4.png" alt="Princess Diamond Earrings" />
+      <button class="product-wishlist" aria-label="Add to wishlist" onclick="this.classList.toggle('active')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+      <div class="product-card-info">
+        <div class="product-name">Princess Diamond Earrings</div>
+        <div class="product-type">Stud Earrings</div>
+        <div class="product-price"><span class="price-old">$50.00</span><span class="price-new">$40.00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-// ── Nav
-const hamburger = document.getElementById('hamburger');
-const navMenu = document.getElementById('navMenu');
-hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
-navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 16px rgba(0,0,0,0.08)' : 'none';
-});
+<!-- ═══ TESTIMONIALS ═══ -->
+<div class="section-title">Testimonials</div>
+<section class="testimonials">
+  <div class="testimonial-text-side">
+    <div class="testimonial-quote">"Beautiful presentation and thoughtful service from browsing to delivery."</div>
+    <div class="testimonial-author">– Samira K.</div>
+  </div>
+</section>
 
-// ── Contact form
-document.getElementById('contactForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const popup = document.getElementById('messagePopup');
-  document.getElementById('popupTitle').textContent = 'Message Sent!';
-  document.getElementById('popupText').textContent = 'Thank you for reaching out. Our team will get back to you shortly.';
-  popup.classList.add('show');
-  e.target.reset();
-});
+<!-- ═══ BLOGS ═══ -->
+<section class="blogs">
+  <div class="section-title">Blogs</div>
+  <div class="blogs-grid">
+    <div class="blog-card"><img class="blog-img" src="image/blog-1.png" alt="Launching a New Collection" /><div class="blog-tag">New Arrivals</div><div class="blog-title">Launching a New Collection This Week!</div><div class="blog-excerpt">Exciting news for jewelry enthusiasts! This week we're unveiling a stunning new collection of finely crafted gems and timeless pieces, each evaluated and certified for authenticity and quality.</div></div>
+    <div class="blog-card"><img class="blog-img" src="image/blog-2.png" alt="May's Most Loved" /><div class="blog-tag">Best Sellers</div><div class="blog-title">May's Most Loved / Bestsellers</div><div class="blog-excerpt">Take a closer look at May's most loved and best-selling pieces—each gem and jewelry item carefully appraised for value and craftsmanship, giving you confidence in the beauty and integrity of your collection.</div></div>
+    <div class="blog-card"><img class="blog-img" src="image/blog-3.png" alt="Weekly Round Up" /><div class="blog-tag">Style Guide</div><div class="blog-title">What I Wore: Weekly Round Up</div><div class="blog-excerpt">Explore our weekly roundup showcasing standout jewelry moments highlighting carefully appraised rings, necklaces, and earrings that combined style with certified quality, perfect for those who value elegance.</div></div>
+  </div>
+</section>
 
-updateCartUI();
-renderFeatured();
-    </script>
+<!-- ═══ SERVICES ═══ -->
+<section class="services">
+  <div class="service-item"><div class="service-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="service-title">Free Shipping</div><div class="service-desc">Fast, insured shipping wherever you need delivery.</div></div>
+  <div class="service-item"><div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="service-title">Top Notch Support</div><div class="service-desc">Expert help whenever you need it.</div></div>
+  <div class="service-item"><div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="service-title">Secure Payments</div><div class="service-desc">Safe, protected transactions every time.</div></div>
+  <div class="service-item"><div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="service-title">Money Return</div><div class="service-desc">Hassle-free returns and full refunds guaranteed.</div></div>
+</section>
+
+<!-- ═══ BOTTOM TRUST BAR ═══ -->
+<div class="trust-bar trust-bar-dark">
+  <div class="trust-item">Free Shipping on All Orders</div>
+  <div class="trust-item">24/7 Support</div>
+  <div class="trust-item">30 Days for Free Return</div>
+  <div class="trust-item">100% Payment Secure</div>
+  <div class="trust-item">Free Shipping on All Orders</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div><div class="footer-heading">Quick Links</div><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Blog</a></li><li><a href="#">FAQ's</a></li></ul></div>
+    <div><div class="footer-heading">Shop</div><ul class="footer-links"><li><a href="#">Rings</a></li><li><a href="earrings.html">Earrings</a></li><li><a href="#">Necklaces</a></li><li><a href="#">Bracelets</a></li><li><a href="#">Pendants</a></li></ul></div>
+    <div>
+      <div class="footer-logo-area"><img src="image/logo.png" alt="IGI Logo" class="footer-logo-img" /></div>
+      <div class="footer-newsletter-label">Sign Up for 15% Off</div>
+      <div class="newsletter-form"><input type="email" placeholder="Email…" /><button type="button" aria-label="Subscribe">→</button></div>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+      </div>
+    </div>
+    <div><div class="footer-heading">Information</div><ul class="footer-links"><li><a href="#">About us</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Delivery information</a></li><li><a href="#">Terms &amp; conditions</a></li><li><a href="#">Site map</a></li></ul></div>
+    <div><div class="footer-heading">Support</div><ul class="footer-links"><li><a href="#">6710–4890 Breckinridge LGA</a></li><li><a href="mailto:demo@gooddomain.com">demo@gooddomain.com</a></li><li><a href="tel:+12130009107899">( 213) 000-910-789-981</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025, IGI Powered By Shopify</span>
+    <div class="footer-bottom-right">
+      <select aria-label="Language"><option>English</option><option>French</option><option>German</option><option>Spanish</option></select>
+      <select aria-label="Currency"><option>USD $</option><option>EUR €</option><option>GBP £</option><option>INR ₹</option></select>
+      <div class="payment-icons">
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="22" y="26" font-size="20" font-weight="700" fill="#1A1F71">VISA</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><circle cx="50" cy="20" r="12" fill="#EB001B"/><circle cx="70" cy="20" r="12" fill="#F79E1B"/></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#016FD0"/><text x="18" y="18" font-size="12" font-weight="700" fill="#fff">AMERICAN</text><text x="28" y="31" font-size="14" font-weight="700" fill="#fff">EXPRESS</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="26" y="26" font-size="20" font-weight="700" fill="#003087">PayPal</text></svg></div>
+        <div class="payment-svg"><svg viewBox="0 0 120 40"><rect width="120" height="40" rx="6" fill="#fff"/><text x="14" y="26" font-size="18" font-weight="700" fill="#111">DISCOVER</text><circle cx="92" cy="20" r="7" fill="#FF6000"/></svg></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── Hamburger / Mobile Nav ── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+  });
+  hamburger.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      hamburger.click();
+    }
+  });
+  /* Close mobile nav on link click */
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    });
+  });
+</script>
 </body>
-
 </html>
